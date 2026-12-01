@@ -25,6 +25,16 @@ The improved bounds for 5 and 8 are in `data/digit-{5,8}-supplement.json`.
 Coordinates for 5 and 8 use three working units per original pixel. Scale-free
 energy ratios are unaffected. `scripts/check_points.py` verifies conversions.
 
+## Hardware and informal runtimes
+
+The reported runs used a Lenovo Legion 5 15ACH6H with an AMD Ryzen 7 5800H
+(eight cores, sixteen logical processors), 16 GB RAM and Windows 11 Home.
+The Python drivers invoke a CPU-based C++17/OpenMP subset search.
+The author reports that each complete numeral run finished within roughly five
+minutes, often substantially sooner. These are informal wall-clock observations,
+not controlled benchmark measurements; no per-run timing logs were archived.
+The energy certificates and their verification do not depend on these observations.
+
 ## Verify the reported intervals
 
 Use Python 3.12. The original dependency pins are in `requirements.txt`; the

@@ -3,9 +3,9 @@
 **Parameterized Complexity and Geometric Approximation of Riesz Energy Subset Selection**  
 Michael Emmerich and Soumen Atta · Faculty of Information Technology, University of Jyväskylä, Finland
 
-The current **SoCG v5** manuscript has **39 pages including appendices and 453 counted main-text lines**. It adds the continuous numeral-domain experiment as Figure 3, with algorithmic details and certificates in Appendix F.
+The current **SoCG v5** manuscript has **38 pages including appendices and 448 counted main-text lines**. It adds the continuous numeral-domain experiment as Figure 3, with algorithmic details and certificates in Appendix F.
 
-[Read v5](main-socg-v5-anonymous.pdf) · [LaTeX source](main-socg-v5-anonymous.tex) · [Single complete reproducibility ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/socg-v5.1/socg-reproducibility-v5.zip) · [Release notes](https://github.com/emmerichmtm/PCGA-Riesz/releases/tag/socg-v5.1)
+[Read v5](main-socg-v5-anonymous.pdf) · [LaTeX source](main-socg-v5-anonymous.tex) · [Single complete reproducibility ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/socg-v5.2/socg-reproducibility-v5.zip) · [Release notes](https://github.com/emmerichmtm/PCGA-Riesz/releases/tag/socg-v5.2)
 
 The self-contained [`numerals/`](numerals/) folder contains the frozen polygonal domains, all 55 sites, rational certificates, solver and verification code, and gallery assets. The other studies retain their existing replay in [`anc/`](anc/). [Checksums of the v5 paper and numeral files](socg-v5-SHA256SUMS.txt)
 
@@ -39,9 +39,9 @@ python scripts/gallery.py
 
 The checker verifies file integrity, triangle meshes, all 55 feasible sites, exact energies and refinement logs, and the continuous lower bounds. It certifies the following relative energy gaps: 1 (exact), 2 (exact), 3 (exact), 4 (at most 0.000101%), 5 (10.02%), 6 (5.97%), 7 (11.78%), 8 (10.24%), 9 (9.31%), and 10 (11.31%). Every positive percentage is an upper bound rounded upward. The four-site run uses an independently computed good placement as a witness. These bounds concern energy on the stored domains, not positional error or tracing accuracy.
 
-The full reference grids were solved for k = 2 through 8. For 9 and 10 only 64 coarser-grid witnesses were searched; independent continuous bounds certify those runs. `verify_numerals.py` checks the resulting intervals without rerunning every discrete subset search. The [numeral README](numerals/README.md) provides the longer search commands and compiler requirements. Its directory can be copied and run independently of the rest of the repository.
+The full reference grids were solved for k = 2 through 8. For 9 and 10 only 64 coarser-grid witnesses were searched; independent continuous bounds certify those runs. `verify_numerals.py` checks the resulting intervals without rerunning every discrete subset search. The [numeral README](numerals/README.md) provides the longer search commands and compiler requirements. Its directory can be copied and run independently of the rest of the repository. The author reports completion within roughly five minutes per complete numeral run on a Lenovo Legion 5 with a Ryzen 7 5800H and 16 GB RAM. These are informal CPU timings, without archived per-run timing logs; the Python drivers also use a native C++/OpenMP search.
 
-The [single v5 ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/socg-v5.1/socg-reproducibility-v5.zip) contains the paper PDF and source, the existing experiments in their manuscript directory layout, and this numeral study. No additional archive is required for replay; the large benchmark-array caches linked below remain optional.
+The [single v5 ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/socg-v5.2/socg-reproducibility-v5.zip) contains the paper PDF and source, the existing experiments in their manuscript directory layout, and this numeral study. No additional archive is required for replay; the large benchmark-array caches linked below remain optional.
 
 ## Data by experiment
 

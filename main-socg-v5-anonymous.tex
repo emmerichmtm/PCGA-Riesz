@@ -30,13 +30,8 @@
 Riesz-energy subset selection chooses $k$ of $n$ sites to minimize the sum of inverse $s$th powers of pairwise distances. For $s=2$, exact selection is polynomial on a line but NP-hard in the plane. We develop geometric compression bounds for a deterministic efficient parameterized approximation scheme (EPAS), jointly in $k$ and $1/\varepsilon$, for fixed dimension $d$ and exponent $s>0$. Generic diversity proxies already imply an EPAS in this geometric setting. Our discrete exchange argument bounds the energy incident to one optimal site by averaging over feasible replacements among $2k$ separated centers. For planar inverse-square energy, it improves the representative bound from $O(k^2\log(2k)/\varepsilon^2)$ under a total-energy packing analysis to $O(k\log(2k)/\varepsilon^2)$, independently of $n$ and input spacing. A rational lattice-and-pair construction proves that the underlying separation scale is sharp, even for one-swap local optima. For $s=2$ on rational planar inputs, a $(1+\varepsilon)$ approximation takes $O(nk+n\log n)+(C\log(2k)/\varepsilon^2)^k$ operations of polynomial bit cost. We extend these bounds to bounded-doubling metrics and compact feasible domains with effective geometric routines, including filled simple polygons. For metrics with distances $1,2$, we establish that exact decision at $s=2$ is W[1]-complete in $k$, and a shrinking gap excludes a deterministic EPAS unless $\mathrm{FPT}=\mathsf{W[1]}$. Experiments on synthetic instances, including a Swiss spatial-dispersion example motivated by facility location, illustrate how the observed representative count affects practical search cost; the asymptotic improvement alone need not make a reduced search feasible.
 \end{abstract}
 \section{Introduction}\label{sec:introduction}
-When ten facilities are chosen from thousands of candidates, two nearby sites can contribute more to total interaction than many distant pairs. Riesz energy models this tradeoff in facility location~\cite{atta2026,attaEmmerich2026} and in the selection of diverse multiobjective solutions~\cite{falcon2026,pereverdieva2025}. For $n$ sites in a metric space $(P,d)$, exponent $s>0$ and cardinality $k$, we minimize
-
-\begin{equation}\label{eq:problem}
- E_s(S)=\sum_{\{x,y\}\subseteq S}d(x,y)^{-s},\qquad
- \OPT_s(P,k)=\min_{S\subseteq P,\ |S|=k} E_s(S).
-\end{equation}
-We count unordered pairs. Even two selections tied for max--min $p$-dispersion can have different energies~\cite[Proposition 1]{metric2026}. Dropping distant pairs changes the objective, merging close sites risks a singularity, and the nonincreasing submodular function $-E_s$ lacks the usual monotone greedy guarantee~\cite{falconDiversity2025}.
+When ten facilities are chosen from thousands of candidates, two nearby sites can contribute more to total interaction than many distant pairs. Riesz energy models this tradeoff in facility location~\cite{atta2026,attaEmmerich2026} and in the selection of diverse multiobjective solutions~\cite{falcon2026,pereverdieva2025}. For $n$ sites in a metric space $(P,d)$, exponent $s>0$ and cardinality $k$, we minimize $E_s(S)=\sum_{\{x,y\}\subseteq S}d(x,y)^{-s}$ over all $k$-subsets;
+write $\OPT_s(P,k)=\min_{S\subseteq P,\ |S|=k} E_s(S)$. We count unordered pairs. Even two selections tied for max--min $p$-dispersion can have different energies~\cite[Proposition 1]{metric2026}. Dropping distant pairs changes the objective, merging close sites risks a singularity, and the nonincreasing submodular function $-E_s$ lacks the usual monotone greedy guarantee~\cite{falconDiversity2025}.
 
 In the continuous particle model, Hardin and Saff relate minimal Riesz energy to separation and spatial distribution~\cite{hardinSaff2005,borodachov2019}. Prescribing candidate sites changes which moves are feasible. Exact selection is polynomial on lines~\cite{line2026} and ultrametrics~\cite{metric2026}, but inverse-square decision on rational planar sites is NP-complete~\cite[Theorem 1.1]{plane2026}. Can we approximate the planar optimum with an input-size exponent independent of $k$ and the accuracy?
 
@@ -94,11 +89,7 @@ No input separation, bounded aspect ratio, or partition is required. For rationa
 If $n\le2k$, retain $P$ and enumerate directly; this fits the theorem because $\binom nk\le4^k$. Hence suppose $n>2k$. Choose $2k$ centers $C\subset P$ by farthest-first traversal~\cite{gonzalez1985}, starting arbitrarily, and let $r>0$ be the last insertion distance. Insertion radii are nonincreasing, so $C$ is $r$-separated. Before the final insertion all candidates are within $r$ of the previous centers; thus the radius-$r$ balls around $C$ cover $P$. Maintaining nearest-center distances takes $O(nk)$ operations. Squared rational distances suffice for all comparisons.
 
 \begin{lemma}[Replacement potential and separation]\label{lem:exchange}
-Let a feasible set $P$ contain the $2k$ mutually $r$-separated centres, and let $S$ be a cardinality-$k$ subset admitting no improving one-point replacement from $P$. For every $x\in S$,
-\begin{equation}\label{eq:local-potential}
- \sum_{y\in S\setminus\{x\}}\|x-y\|^{-s}
- \le \frac{4^s H_{2k}^{(s/d)}}{r^s}.
-\end{equation}
+Let a feasible set $P$ contain the $2k$ mutually $r$-separated centres, and let $S$ be a cardinality-$k$ subset admitting no improving one-point replacement from $P$. For every $x\in S$, $\sum_{y\in S\setminus\{x\}}\|x-y\|^{-s}\le4^s H_{2k}^{(s/d)}/r^s$.
 In particular, every optimum is separated by
 \begin{equation}\label{eq:exchange-separation}
  \delta=\frac{r}{4\bigl(H_{2k}^{(s/d)}\bigr)^{1/s}}.
@@ -106,17 +97,10 @@ In particular, every optimum is separated by
 \end{lemma}
 \begin{proof}
 Fix $x$, put $A=S\setminus\{x\}$, and let
-\[
- T_x=\{c\in C:\|c-y\|\ge r/2\text{ for all }y\in A\}.
-\]
-Each $y$ excludes at most one center at distance \emph{strictly less than} $r/2$, since two such centers would be less than $r$ apart. Therefore $|T_x|\ge k+1$. Every $c\in T_x$ lies outside $A$ and is a feasible replacement; $c=x$ is harmless. With $\Psi_A(z)=\sum_{y\in A}\|z-y\|^{-s}$, replacement optimality gives $\Psi_A(x)\le\Psi_A(c)$.
+$T_x=\{c\in C:\|c-y\|\ge r/2\text{ for all }y\in A\}$. Each $y$ excludes at most one center at distance \emph{strictly less than} $r/2$, since two such centers would be less than $r$ apart. Therefore $|T_x|\ge k+1$. Every $c\in T_x$ lies outside $A$ and is a feasible replacement; $c=x$ is harmless. With $\Psi_A(z)=\sum_{y\in A}\|z-y\|^{-s}$, replacement optimality gives $\Psi_A(x)\le\Psi_A(c)$.
 
-For fixed $y\in A$, sort the free-center distances as $r/2\le\rho_1\le\cdots\le\rho_{|T_x|}$. The disjoint open radius-$r/2$ balls about the first $j$ centers lie in the radius-$(\rho_j+r/2)$ ball about $y$. Volume comparison yields
-\[
- j\le(1+2\rho_j/r)^d\le(4\rho_j/r)^d,
- \qquad \rho_j^{-s}\le4^s r^{-s}j^{-s/d}.
-\]
-The point $y$ need not be a center. Averaging over the feasible replacements gives
+For fixed $y\in A$, sort the free-center distances as $r/2\le\rho_1\le\cdots\le\rho_{|T_x|}$. The disjoint open radius-$r/2$ balls about the first $j$ centers lie in the radius-$(\rho_j+r/2)$ ball about $y$. Volume comparison yields $j\le(1+2\rho_j/r)^d\le(4\rho_j/r)^d$, hence
+$\rho_j^{-s}\le4^s r^{-s}j^{-s/d}$. The point $y$ need not be a center. Averaging over the feasible replacements gives
 \begin{align*}
  \Psi_A(x)&\le\frac1{|T_x|}\sum_{c\in T_x}\sum_{y\in A}\|c-y\|^{-s}\\
  &\le\frac{k-1}{|T_x|}\,4^s r^{-s}H_{2k}^{(s/d)}
@@ -174,10 +158,7 @@ Cell diameter is $\sqrt d\,h<\sigma$, so snapping an optimum to retained candida
 
 \begin{proof}[Proof of Theorem~\ref{thm:exchange-epas}]
 Apply Lemma~\ref{lem:rounding} with $\sigma=\delta$ from Lemma~\ref{lem:exchange}. The $2k$ covering balls have diameter $2r$, so
-\[
- M\le2k(2+2r/h)^d
- =O_{d,s}\!\left(k\bigl(H_{2k}^{(s/d)}\bigr)^{d/s}/\varepsilon^d\right).
-\]
+$M\le2k(2+2r/h)^d=O_{d,s}(k(H_{2k}^{(s/d)})^{d/s}/\varepsilon^d)$.
 In the exact real model we may take $\widehat\sigma=\sigma$; rational implementation is described below. Sort cell keys in $O(n\log n)$ operations. Evaluate each of the $\binom Mk$ subsets in $O(k^2)$ operations and retain the best. The bound $\binom Mk\le(eM/k)^k$, with $k^2\le4^k$, proves~\eqref{eq:exchange-time}. Optional precomputation of representative pair weights is absorbed by this bound. Since $Q\subseteq P$ and the snapped optimum is feasible in $Q$, equation~\eqref{eq:epas-certificate} follows. Any additional feasible solution of energy $U$ can improve the upper endpoint to $\min\{U,V\}$.
 
 For rational coordinates and positive even $s$, write $m=2k$, $b=\lceil\log_2m\rceil$, and use the rational upper bound
@@ -193,10 +174,7 @@ Integral bounds give $H_m^{(s/d)}\le\overline H=O_{d,s}(H_m^{(s/d)})$. Thus $B=4
 \end{proof}
 
 \begin{corollary}[Planar inverse-square scheme]\label{thm:k-epas}
-For rational planar input and $s=2$, the scheme retains $O(k\log(2k)/\varepsilon^2)$ candidates and uses
-\[
- O(nk+n\log n)+(C\log(2k)/\varepsilon^2)^k
-\]
+For rational planar input and $s=2$, the scheme retains $O(k\log(2k)/\varepsilon^2)$ candidates and uses $O(nk+n\log n)+(C\log(2k)/\varepsilon^2)^k$
 operations of polynomial bit cost, for an absolute constant $C$.
 \end{corollary}
 The three regimes in Table~\ref{tab:regimes} follow from $H_m^{(p)}=O_p(m^{1-p})$ for $p<1$, $O(\log m)$ for $p=1$, and $O_p(1)$ for $p>1$. At fixed accuracy, planar $s=2$ has search bound $2^{O(k\log\log(2k))}$; $s>d$ has $2^{O_{d,s}(k)}$. These remain exponential searches, not unrestricted PTASs. The bounds on separated-set energy may be order-tight without making the representative bounds optimal: the construction still uses a uniform rounding scale.
@@ -262,12 +240,7 @@ the supplied certificate and witness routines.
 Let $P$ be an $n$-point metric in which every closed radius-$R$ ball is
 covered by at most $2^\lambda$ closed radius-$R/2$ balls with centres in $P$.
 For fixed $\lambda\ge1$ and $s>0$, an exact distance oracle and the stated
-power and comparison primitives suffice for a deterministic EPAS. It retains
-\[
- M=O_{\lambda,s}\!\left(k(H_{2k}^{(s/\lambda)})^{\lambda/s}/
- \varepsilon^\lambda\right)
-\]
-input sites. Centre and net construction take $O(nk+nM)$ distance queries.
+power and comparison primitives suffice for a deterministic EPAS. It retains $M=O_{\lambda,s}(k(H_{2k}^{(s/\lambda)})^{\lambda/s}/\varepsilon^\lambda)$ input sites. Centre and net construction take $O(nk+nM)$ distance queries.
 Enumeration takes $O(k^2\binom Mk)$ distance and arithmetic operations.
 \end{theorem}
 \begin{proof}
@@ -311,11 +284,7 @@ may move while preserving the entire inverse-power sum.
 At $s=2$, exact Riesz selection on metrics with nonzero distances in $\{1,2\}$ is W[1]-complete parameterized by $k$. Unless $\mathrm{FPT}=\mathsf{W[1]}$, even this restriction has no deterministic $(1+\varepsilon)$ approximation in $f(k,1/\varepsilon)L^{O(1)}$ time.
 \end{theorem}
 \begin{proof}
-Use Atta's two-distance reduction~\cite[Section 5]{atta2026}, equivalently the complementary-clique construction in~\cite[Theorem 1]{metric2026}. For a graph $G$, assign distance $1$ on edges and $2$ on nonedges. Every positive distance is at most the sum of two positive distances, so this is a metric. For $N_k=\binom{k}{2}$ and a $k$-set $S$,
-\begin{equation}\label{eq:metric-gap}
- E_2(S)=N_k/4+(3/4)e_G(S).
-\end{equation}
-The objective is an affine transformation of Sparsest $k$-Subgraph, whose general-graph W[1]-hardness is documented in~\cite{bougeret2014}. Thus threshold $B=N_k/4$ is attainable exactly when $G$ has a $k$-independent set. The reduction preserves $k$, proving W[1]-hardness.
+Use Atta's two-distance reduction~\cite[Section 5]{atta2026}, equivalently the complementary-clique construction in~\cite[Theorem 1]{metric2026}. For a graph $G$, assign distance $1$ on edges and $2$ on nonedges. Every positive distance is at most the sum of two positive distances, so this is a metric. For $N_k=\binom{k}{2}$ and a $k$-set $S$, $E_2(S)=N_k/4+(3/4)e_G(S)$. The objective is an affine transformation of Sparsest $k$-Subgraph, whose general-graph W[1]-hardness is documented in~\cite{bougeret2014}. Thus threshold $B=N_k/4$ is attainable exactly when $G$ has a $k$-independent set. The reduction preserves $k$, proving W[1]-hardness.
 
 For membership at any rational threshold, enumerate the $2^{N_k}$ labeled distance patterns on $[k]$ and discard those exceeding the threshold. For each remaining pattern, form a $k$-partite graph with vertices $(i,u)$, $i\in[k]$, $u\in P$. Join $(i,u)$ and $(j,v)$ precisely when $i\ne j$, $u\ne v$, and their input distance matches the pattern on $ij$. A $k$-clique realizes the pattern with distinct candidates. The disjoint union of these graphs reduces the problem to $k$-Clique in $f(k)L^{O(1)}$ time, with unchanged parameter. For $k\ge2$ a clique lies in one component; smaller cases are direct. This proves W[1] membership.
 
@@ -344,10 +313,7 @@ Starting at the exact reduced solution of energy $V$, visit the selected cells
 in a fixed order. In each, choose an original candidate of minimum potential
 against the other current sites, retaining the current site on a tie.
 After $t$ complete sweeps,
-\[
- V/(1+\varepsilon)\le\OPT\le U_t\le U_{t-1}\le\cdots\le U_0=V
- \le(1+\varepsilon)\OPT .
-\]
+$V/(1+\varepsilon)\le\OPT\le U_t\le U_{t-1}\le\cdots\le U_0=V\le(1+\varepsilon)\OPT$.
 Grouped cell membership gives $O(tnk)$ additional arithmetic operations.
 \end{proposition}
 \begin{proof}
@@ -1355,7 +1321,9 @@ continuous domains (Figure~\ref{fig:numerals}), placing on each numeral as many
 points as it represents. With $s=2$ and $\varepsilon=1$, we solved the full
 reference grids for $2$--$8$; for $9$ and $10$, we searched smaller witness sets
 and used independent continuous lower bounds. Refinement improved energy by up
-to $1.078\%$. Certified relative energy excesses are:
+to $1.078\%$. Each complete numeral run took at most about five minutes on
+a Ryzen~7~5800H laptop, using the supplied Python drivers and native C++ search.
+Certified relative energy excesses are:
 $1$~(exact), $2$~(exact), $3$~(exact), $4$~($\leq0.000101\%$),
 $5$~($\leq10.02\%$), $6$~($\leq5.97\%$), $7$~($\leq11.78\%$),
 $8$~($\leq10.24\%$), $9$~($\leq9.31\%$), and $10$~($\leq11.31\%$).
@@ -1585,12 +1553,7 @@ replacement optimality gives $\Psi_A(x)\le\Psi_A(c)$.
 
 For fixed $y\in A$, sort the free-center distances as $r/2\le\rho_1\le\cdots\le\rho_{|T_x|}$. The
 disjoint open radius-$r/2$ balls about the first $j$ centers lie in the radius-$(\rho_j+r/2)$ ball
-about $y$. Volume comparison yields
-\[
- j\le(1+2\rho_j/r)^d\le(4\rho_j/r)^d,
- \qquad \rho_j^{-s}\le4^s r^{-s}j^{-s/d}.
-\]
-The point $y$ need not be a center. Averaging over the feasible replacements gives
+about $y$. Volume comparison yields $j\le(1+2\rho_j/r)^d\le(4\rho_j/r)^d$, hence $\rho_j^{-s}\le4^s r^{-s}j^{-s/d}$. The point $y$ need not be a center. Averaging over the feasible replacements gives
 \begin{align*}
  \Psi_A(x)&\le\frac1{|T_x|}\sum_{c\in T_x}\sum_{y\in A}\|c-y\|^{-s}\\
  &\le\frac{k-1}{|T_x|}\,4^s r^{-s}H_{2k}^{(s/d)}
@@ -1616,12 +1579,7 @@ Otherwise choose $2k$ farthest-first centers in $O(nk)$ operations, starting arb
 Their last insertion distance $r>0$ is a lower bound on all inter-center distances.
 Every input point is within $r$ of the centers already chosen before the final insertion;
 hence the $2k$ closed radius-$r$ balls cover the input. Apply Lemma~\ref{lem:rounding} with $\sigma=\delta$ from Lemma~\ref{lem:exchange}. The $2k$
-covering balls have diameter $2r$, so
-\[
- M\le2k(2+2r/h)^d
- =O_{d,s}\!\left(k\bigl(H_{2k}^{(s/d)}\bigr)^{d/s}/\varepsilon^d\right).
-\]
-In the exact real model we may take $\widehat\sigma=\sigma$; rational implementation is described
+covering balls have diameter $2r$, so $M\le2k(2+2r/h)^d=O_{d,s}(k(H_{2k}^{(s/d)})^{d/s}/\varepsilon^d)$. In the exact real model we may take $\widehat\sigma=\sigma$; rational implementation is described
 below. Sort cell keys in $O(n\log n)$ operations. Evaluate each of the $\binom Mk$ subsets in
 $O(k^2)$ operations and retain the best. The bound $\binom Mk\le(eM/k)^k$, with $k^2\le4^k$,
 proves~\eqref{eq:exchange-time}. Optional precomputation of representative pair weights is
@@ -1709,11 +1667,7 @@ with at most $M$ representatives.
 Use Atta's two-distance reduction~\cite[Section 5]{atta2026}, equivalently the
 complementary-clique construction in~\cite[Theorem 1]{metric2026}. For a graph $G$, assign
 distance $1$ on edges and $2$ on nonedges. Every positive distance is at most the sum of two
-positive distances, so this is a metric. For $N_k=\binom{k}{2}$ and a $k$-set $S$,
-\begin{equation}
- E_2(S)=N_k/4+(3/4)e_G(S).
-\end{equation}
-The objective is an affine transformation of Sparsest $k$-Subgraph, whose general-graph
+positive distances, so this is a metric. For $N_k=\binom{k}{2}$ and a $k$-set $S$, $E_2(S)=N_k/4+(3/4)e_G(S)$. The objective is an affine transformation of Sparsest $k$-Subgraph, whose general-graph
 W[1]-hardness is documented in~\cite{bougeret2014}. Thus threshold $B=N_k/4$ is attainable exactly
 when $G$ has a $k$-independent set. The reduction preserves $k$, proving W[1]-hardness.
 
@@ -1805,42 +1759,16 @@ Define the rational upper surrogate
  \displaystyle\frac{s}{s-d},&s>d.
  \end{cases}
 \end{equation}
-It satisfies $H_m^{(s/d)}\le\overline H=O_{d,s}(H_m^{(s/d)})$. For $p=s/d<1$, integral comparison gives
-\[
- H_m^{(p)}\le\frac{m^{1-p}}{1-p}
- \le\frac{2^{\lceil b(1-p)\rceil}}{1-p}.
-\]
-Conversely $H_m^{(p)}\ge m^{1-p}$, and $2^b<2m$ bounds the ratio by a constant depending only on
+It satisfies $H_m^{(s/d)}\le\overline H=O_{d,s}(H_m^{(s/d)})$. For $p=s/d<1$, integral comparison gives $H_m^{(p)}\le m^{1-p}/(1-p)\le2^{\lceil b(1-p)\rceil}/(1-p)$. Conversely $H_m^{(p)}\ge m^{1-p}$, and $2^b<2m$ bounds the ratio by a constant depending only on
 $p$. For $p=1$, $H_m\le1+\ln m\le1+b$, while $H_m\ge\ln(m+1)$ gives the constant-factor converse.
 For $p>1$, $H_m^{(p)}\le1+\int_1^\infty x^{-p}\,dx=p/(p-1)$ and $H_m^{(p)}\ge1$. This proves all
 three cases. In the planar critical case, the exact rational $H_{2k}$ may be used instead.
 
-Set
-\[
- B=\frac{4^s\overline H}{(r^2)^{s/2}},
- \qquad \delta_0=B^{-1/s}.
-\]
-Then $\delta_0$ is a valid optimum-separation lower bound, within a fixed factor
+Set $B=4^s\overline H/(r^2)^{s/2}$ and $\delta_0=B^{-1/s}$. Then $\delta_0$ is a valid optimum-separation lower bound, within a fixed factor
 of~\eqref{eq:exchange-separation}. Since $s$ is fixed and even, $B$ is positive rational. Write
 $B=A/D$ with positive integers $A,D$, and let $\operatorname{bits}(z)=\lfloor\log_2z\rfloor+1$ for
-a positive integer. Compute
-\[
- e=\left\lfloor
- \frac{\operatorname{bits}(D)-\operatorname{bits}(A)}s
- \right\rfloor.
-\]
-If $B2^{es}>1$, decrement $e$ once. The resulting $\widehat\delta=2^e$ obeys
-\[
- B\widehat\delta^s\le1<B(2\widehat\delta)^s,
- \qquad \delta_0/2<\widehat\delta\le\delta_0.
-\]
-For completeness, put $\ell=\operatorname{bits}(D)-\operatorname{bits}(A)$ and write $\ell=es+t$,
-$0\le t<s$, for the initial exponent. Bit lengths imply
-\[
- 2^{-\ell-1}<B<2^{-\ell+1},
- \qquad 2^{-t-1}<B2^{es}<2^{1-t}.
-\]
-Thus the initial scale is either valid or at most one dyadic step too large; its next larger step
+a positive integer. Compute $e=\lfloor(\operatorname{bits}(D)-\operatorname{bits}(A))/s\rfloor$. If $B2^{es}>1$, decrement $e$ once. The resulting $\widehat\delta=2^e$ obeys $B\widehat\delta^s\le1<B(2\widehat\delta)^s$, hence $\delta_0/2<\widehat\delta\le\delta_0$. For completeness, put $\ell=\operatorname{bits}(D)-\operatorname{bits}(A)$ and write $\ell=es+t$,
+$0\le t<s$, for the initial exponent. Bit lengths imply $2^{-\ell-1}<B<2^{-\ell+1}$ and $2^{-t-1}<B2^{es}<2^{1-t}$. Thus the initial scale is either valid or at most one dyadic step too large; its next larger step
 is strictly invalid. After a decrement, the previous value $B2^{es}>1$ supplies the required
 strict upper comparison. This proves the claimed constant-number comparison procedure.
 
@@ -1862,11 +1790,7 @@ ordering of the returned energies. Origins chosen as different fractions of each
 need not be common physical origins and do not support this nesting proof.
 
 For integer coordinate numerators with common denominator $D_0$, write $q_{ij}=\|X_i-X_j\|^2$ and
-set $A=2^{48}$. The integer sum
-\[
-\widetilde U=A^{-1}\sum_{\{i,j\}\subset C_k}\left\lceil A D_0^2/q_{ij}\right\rceil
-\]
-satisfies $U\le\widetilde U<U+\binom{k}{2}/A$. Taking $\overline U=\min\{\widetilde U,B_{\rm
+set $A=2^{48}$. The integer sum $\widetilde U=A^{-1}\sum_{\{i,j\}\subset C_k}\lceil A D_0^2/q_{ij}\rceil$ satisfies $U\le\widetilde U<U+\binom{k}{2}/A$. Taking $\overline U=\min\{\widetilde U,B_{\rm
 PK}\}$ remains valid because both quantities bound $U$. This avoids summing fractions with large
 unrelated denominators in the larger-$k$ occupancy study. All ceiling operations use integers. The
 small-instance tests independently verify that this bound dominates exact incumbent energy.
@@ -1878,11 +1802,7 @@ some angle is at least $90^\circ$, and the diagonal opposite that angle has leng
 $\sqrt2\,r_k$ by the cosine rule. Two crossing edges would be its diagonals. A short edge also
 cannot pass through a third site, since its two subsegments would each have length at least
 $r_k$. Thus there are at most $3k-6$ short pairs for $k\ge3$. Each short pair contributes at
-most $1/r_k^2$, and each other pair at most $1/(2r_k^2)$. Consequently
-\[
- U\le \frac{N_k+3k-6}{2r_k^2}.
-\]
-At $k=12$ the numerator after division by two is $48<16H_{24}$. Together with the
+most $1/r_k^2$, and each other pair at most $1/(2r_k^2)$. Consequently $U\le(N_k+3k-6)/(2r_k^2)$. At $k=12$ the numerator after division by two is $48<16H_{24}$. Together with the
 $k\le11$ comparison and $M_X\ge2k$ for larger $k$, this shows that, with the exact incumbent,
 exchange alone cannot newly admit a raw enumeration at this budget for any $k$ on the
 $n>2k$ branch. One may also cap a rounded incumbent by this planar bound; the reported
@@ -1899,11 +1819,7 @@ $\binom{2k}{k}$ subsets, which grows exponentially in $k$. The implementation ev
 
 For a fixed grid and $n$ independent draws, let $p_j>0$ be the probability of a site falling in
 cell $j$, for $1\le j\le G$. Cell $j$ is empty with probability $(1-p_j)^n$. Summing the
-probabilities that the cells are occupied gives
-\[
-  \mathbb E[M]=\sum_{j=1}^{G}\bigl[1-(1-p_j)^n\bigr].
-\]
-For equal-probability cells this becomes $G[1-(1-1/G)^n]$. At low density most sites have their
+probabilities that the cells are occupied gives $\mathbb E[M]=\sum_{j=1}^{G}[1-(1-p_j)^n]$. For equal-probability cells this becomes $G[1-(1-1/G)^n]$. At low density most sites have their
 own cell. As $n$ increases at fixed $G$ the expected count approaches $G$. The experiments compute
 occupancy directly because the certified width depends on the input and the dyadic uniform
 generator samples without replacement.
@@ -2083,11 +1999,7 @@ p_1=(0,0),&p_2=(4,0),&p_3=(7,2),&p_4=(7,6),&p_5=(3,8),\\[3pt]
 p_6=(-1,6),&p_7=(-3,3),&p_8=(2,3),&p_9=(-t,-t),&p_{10}=(3,8+t),
 \end{array}
 \]
-The two deliberate near pairs require magnification. Starting at $p_1$, the trace gives
-\[
-\mathcal C=(p_1,p_4,p_6,p_{10},p_2,p_3,p_7,p_8),\qquad
-r^2=13,\quad H_8=761/280,\quad B=1522/455.
-\]
+The two deliberate near pairs require magnification. Starting at $p_1$, the trace gives $\mathcal C=(p_1,p_4,p_6,p_{10},p_2,p_3,p_7,p_8)$, $r^2=13$, $H_8=761/280$, and $B=1522/455$.
 \begin{figure}[!htbp]\centering
 \definecolor{epasblue}{RGB}{0,114,178}
 \definecolor{epasgreen}{RGB}{0,130,105}
@@ -2249,11 +2161,7 @@ Independent audit & $\binom{10}5=252$ subsets & Checks the unknown original opti
 Certificate & $[2V/3,V]$ & Valid without the exhaustive audit\\\bottomrule
 \end{tabular}
 \end{center}
-The returned set is $S_Q=\{p_1,p_3,p_4,p_5,p_7\}$, with
-\[
-V=\frac{110421302865713}{413429256648720}\approx 0.267086330.
-\]
-The independent verifier finds the unique original optimum $S^\star=\{p_3,p_4,p_7,p_9,p_{10}\}$,
+The returned set is $S_Q=\{p_1,p_3,p_4,p_5,p_7\}$, with $V=\frac{110421302865713}{413429256648720}\approx0.267086330$. The independent verifier finds the unique original optimum $S^\star=\{p_3,p_4,p_7,p_9,p_{10}\}$,
 of energy $0.267019408$ approximately. Its cellwise replacement equals $S_Q$ here, giving the
 nonzero-error ratio $1.000250627<1.5$. This equality of the replacement and returned set is not
 needed in general. The $2k$ mode instead takes the exact $252$-subset shortcut.
@@ -2419,17 +2327,7 @@ the eight-center traversal, $k=5$, $d=s=2$, and $\varepsilon=1/2$.
 Figure~\ref{fig:epas-hundred-supp} plots each candidate at its generated coordinates.
 
 Let $c_1,\ldots,c_8$ be the ordered centers above, and $r_j^2$ their squared insertion distances.
-Form the finite pool of points
-\[
- q=(a/4,b/4),\qquad -28\le a\le44,\quad -16\le b\le48,
- \qquad a,b\in\mathbb Z,
-\]
-excluding existing candidates, and retain only those satisfying
-\[
- \min_{1\le\ell<j}\|q-c_\ell\|_2^2\le r_j^2
- \quad\text{for every }j=2,\ldots,8.
-\]
-Exactly $1402$ pool points survive. Append $90$ points, each maximizing its minimum squared
+Form the finite pool of points $q=(a/4,b/4)$ with $-28\le a\le44$, $-16\le b\le48$ and $a,b\in\mathbb Z$, excluding existing candidates, and retain only those satisfying $\min_{1\le\ell<j}\|q-c_\ell\|_2^2\le r_j^2$ for every $j=2,\ldots,8$. Exactly $1402$ pool points survive. Append $90$ points, each maximizing its minimum squared
 distance to all candidates already present; lexicographic coordinates break ties. This defines the
 input. The prefix inequalities prevent added points from outranking prescribed centers; equality
 favors the smaller original index. Induction preserves the traversal. The admissible region is
@@ -3081,11 +2979,7 @@ $\{p_5,p_{10}\}$, shown at a common magnification. All five optimal sites are re
 
 The potential bound $B=1522/455$, dyadic scale $1/2$, grid side $h=1/64$, and origin
 $(-1/128,-1/128)$ are unchanged. Recomputing all cell keys yields $96$ singleton cells and the two
-cells $\{p_1,p_9\}$ and $\{p_5,p_{10}\}$. Thus
-\[
- Q=\{p_1,\ldots,p_8,p_{11},\ldots,p_{100}\},\qquad |Q|=98.
-\]
-The standard uniform grid therefore gives little compression on this spread-out input. A fixed
+cells $\{p_1,p_9\}$ and $\{p_5,p_{10}\}$. Thus $Q=\{p_1,\ldots,p_8,p_{11},\ldots,p_{100}\}$ and $|Q|=98$. The standard uniform grid therefore gives little compression on this spread-out input. A fixed
 cover does not imply a fixed occupied-cell count. The comparison is
 \begin{center}\small
 \begin{tabular}{@{}rrrrr@{}}\toprule
@@ -3109,11 +3003,7 @@ returns the same optimum, certifying $[V,V]$ and error $V/\OPT_{100}-1=0$ for th
 audit does not construct the grid or improve the scheme's worst-case $1.5$ guarantee or asymptotic
 search bound.
 
-For the exchange illustration choose $x=p_{12}$. The seven free centers are
-\[
- T_x=\{p_1,p_2,p_3,p_4,p_6,p_7,p_8\};
-\]
-only $p_{10}$ lies within distance strictly less than $r/2$ of one of
+For $x=p_{12}$, the seven free centers are $T_x=\{p_1,p_2,p_3,p_4,p_6,p_7,p_8\}$; only $p_{10}$ lies within distance strictly less than $r/2$ of one of
 $p_{19},p_{30},p_{33},p_{87}$. In contrast to the ten-point example, no selected optimum point is
 a cover center. Free centers are determined by these exclusion disks, not by being outside $S_Q$.
 The figure plots all centers even when excluded and marks free ones by a second, distinct symbol.
@@ -3123,12 +3013,7 @@ The optional \texttt{--search branch\_bound} routine changes only the exact sear
 set, leaving the EPAS geometry and default enumerator intact. For rational weights $w_{ij}>0$, set
 $K=2^{48}$ and $a_{ij}=\lfloor K w_{ij}\rfloor$. Maintain an exactly evaluated feasible incumbent
 of energy $U$. In a node with partial selection $A$, admissible remaining indices $R$, and
-$q=k-|A|$ still to select, put
-\[
- c=\sum_{\{i,j\}\subseteq A}a_{ij},\qquad
- b_i=\sum_{j\in A}a_{ij}\quad(i\in R).
-\]
-For $q\ge2$, let $t_i$ sum the $q-1$ smallest values $a_{ij}$ over $j\in R\setminus\{i\}$ and let
+$q=k-|A|$ still to select, put $c=\sum_{\{i,j\}\subseteq A}a_{ij}$ and $b_i=\sum_{j\in A}a_{ij}$ for $i\in R$. For $q\ge2$, let $t_i$ sum the $q-1$ smallest values $a_{ij}$ over $j\in R\setminus\{i\}$ and let
 $D$ sum the $q$ smallest values $2b_i+t_i$ over $i\in R$. For any completion $T\subseteq R$,
 $|T|=q$,
 \[
@@ -3756,8 +3641,14 @@ squared distances between boxes give integer lower bounds on pair costs; a branc
 is pruned only when its completion bound exceeds the incumbent threshold. Python
 fractions compare the surviving subsets exactly. The search record checks that
 excluded and surviving subsets sum to $\binom{M}{k}$. Arithmetic ranges and
-128-bit counting limits are checked before the C++17 search. We report completed
-solves, without timing comparisons.
+128-bit counting limits are checked before the C++17 search. The Python drivers
+use a CPU-based C++17/OpenMP search. The workstation is a Lenovo Legion~5
+15ACH6H with an AMD Ryzen~7~5800H (eight cores, sixteen logical processors),
+16\,GB RAM and Windows~11 Home. Each complete numeral run was observed to
+finish within roughly five minutes, often substantially sooner. These were
+informal wall-clock observations, not controlled measurements; the archived
+records certify the solutions but do not contain per-run timings. We make no
+timing comparison between methods.
 
 \begin{table}[htbp]\centering\small
 \caption{Numeral results. The certified excess is $100(U/L-1)$, rounded upwards;
@@ -3847,8 +3738,8 @@ may increase its width. No such proxy was needed for the independently verified 
 \section{Reproducing the computations}\label{app:reproduce}
 The accompanying anonymous archive \texttt{socg-reproducibility-v5.zip} contains the implementation, Swiss site coordinates, exact solution records, benchmark generators and recorded runs. Its self-contained \path{numerals/} folder supplies the continuous-domain study in Appendix~\ref{app:numerals}. Ordered benchmark arrays are regenerated from the bundled seeds and generators; no secondary archive is required for replay. Synthetic coordinates are integer numerators divided by $2^{20}$; the Swiss CSV gives integer metres in LV95 (EPSG:2056). The archive also includes the manuscript source under \path{paper/} and SHA-256 checksums.
 
-With Python 3.12 and NumPy 1.26.4, run from the extracted archive root:
-\begin{quote}\verb|python anc/reproduce.py --swiss|\end{quote}
+With Python 3.12 and NumPy 1.26.4, run \verb|python anc/reproduce.py --swiss|
+from the extracted archive root.
 The offline driver uses a temporary copy. It rebuilds benchmark summaries, checks
 all 171 fixed-input grids and returned energies, and repeats the small examples.
 The Swiss audit recomputes both reduced optima, the full-input optimum and eight
@@ -3856,14 +3747,13 @@ hybrid refinement moves. Allow about 1~GB of free memory; omit \texttt{--swiss}
 for the shorter replay. For the numeral certificates, run
 \verb|python verify_numerals.py| from \path{numerals/}.
 
-Appendix paths are relative to the archive root. The study READMEs give seeds,
-budgets and commands for fresh timings; run timed experiments sequentially.
-Completed exact scores and cell membership are deterministic. Timings and timeout
-outcomes can vary; recorded timeouts describe the original machine.
+Appendix paths refer to the archive root. Study READMEs give seeds, budgets and
+timing commands; run benchmarks sequentially. Exact scores and cell membership
+are deterministic, but timings and timeouts depend on the machine.
 
 From \path{paper/}, run pdf\LaTeX{} on \path{main-socg-v5-anonymous.tex} until
-references settle, or use \texttt{latexmk -pdf}. Keep \path{numerals-gallery-v5.pdf}
-beside it. Other figures and references are inline; the SoCG and LIPIcs classes
-are unmodified. Typesetting needs neither shell escape nor network access.
+references settle, keeping \path{numerals-gallery-v5.pdf} beside it. The supplied
+classes are unmodified; other figures and references are inline. Neither shell
+escape nor network access is needed.
 
 \end{document}
