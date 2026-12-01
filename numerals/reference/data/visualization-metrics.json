@@ -1,0 +1,11 @@
+{
+  "clean_base": "source/clean-ten-base.png",
+  "points_figure": "figures/06-riesz-points-photo-crop.png",
+  "final_figure": "figures/07-final-triangulation-and-points.png",
+  "width": 1400,
+  "height": 1020,
+  "triangles": 117,
+  "mesh_edges": 216,
+  "original_decorative_points_visible": 0,
+  "optimized_points_visible": 10
+}

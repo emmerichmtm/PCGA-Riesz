@@ -1,0 +1,25 @@
+{
+  "k": 1,
+  "method": "area centroid of the visible closed triangle union",
+  "triangles": 96,
+  "area_exact": "21937",
+  "centroid_exact": [
+    "35191391/350992",
+    "273265025/2105952"
+  ],
+  "refined_points_exact": [
+    [
+      "35191391/350992",
+      "273265025/2105952"
+    ]
+  ],
+  "mesh_membership": true,
+  "containing_triangles": [
+    52
+  ],
+  "exact_refined_energy": "0",
+  "refined_energy": 0,
+  "exact_lower_bound": "0",
+  "lower_bound": 0,
+  "message": "The pair sum is empty at k=1; every feasible site is optimal."
+}

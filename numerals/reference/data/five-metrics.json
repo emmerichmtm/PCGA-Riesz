@@ -1,0 +1,41 @@
+{
+  "k": 5,
+  "triangles": 97,
+  "mesh_edges": 177,
+  "raster_silhouette_coverage": 0.9275237999727796,
+  "outside_spill": 0.0015191210689368658,
+  "original_decorative_points_visible": 0,
+  "optimized_points_visible": 5,
+  "minimum_pair_distance_px": 496.0252009726925,
+  "mean_pair_distance_px": 810.1548918480732,
+  "maximum_pair_distance_px": 1105.2827692495707,
+  "candidate_grid_step": 3,
+  "candidates": 62071,
+  "starts": 12,
+  "coordinate_descent_sweeps": 6,
+  "refinement_sweeps": 3,
+  "riesz_s": 2,
+  "energy": 1.963254066488044e-05,
+  "points": [
+    [
+      95.0,
+      104.0
+    ],
+    [
+      96.0,
+      1005.0
+    ],
+    [
+      643.0,
+      1058.0
+    ],
+    [
+      701.0,
+      80.0
+    ],
+    [
+      872.0,
+      618.0
+    ]
+  ]
+}

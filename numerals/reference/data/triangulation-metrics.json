@@ -1,0 +1,7 @@
+{
+  "triangles_file": "data/ten-triangles.json",
+  "source_points": 100,
+  "triangles": 117,
+  "raster_silhouette_coverage": 0.93223,
+  "outside_spill": 0.013229
+}

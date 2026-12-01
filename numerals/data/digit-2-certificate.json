@@ -1,0 +1,160 @@
+{
+  "k": 2,
+  "s": 2,
+  "epsilon": 1.0,
+  "triangles": 152,
+  "coordinate_frame": "upright native crop pixels, x right and y down",
+  "continuous_cover_centers": [
+    [
+      "27/2",
+      "312"
+    ],
+    [
+      "219",
+      "67/2"
+    ],
+    [
+      "499/2",
+      "278"
+    ],
+    [
+      "113/2",
+      "102"
+    ]
+  ],
+  "separation_squared": "62197/2",
+  "covering_radius_squared": "44555914771825/2313417604",
+  "farthest_covered_point": [
+    "2918825/24049",
+    "5403456/24049"
+  ],
+  "initial_energy": 8.347768015526848e-06,
+  "dyadic_separation": 256.0,
+  "preferred_reference_witnesses_exact": [
+    [
+      "23",
+      "661/2"
+    ],
+    [
+      "219",
+      "67/2"
+    ]
+  ],
+  "reference_grid_width": 16.0,
+  "reference_witnesses": 236,
+  "reference_subsets": 27730,
+  "reference_grid_solved_exactly": true,
+  "reference_seed_indices": [
+    7,
+    194
+  ],
+  "exact_solve_width": 16.0,
+  "exact_solve_search": {
+    "cells": 236,
+    "possible_subsets": 27730,
+    "visited": 3732,
+    "pruned_states": 1865,
+    "excluded_subsets": 27729,
+    "surviving_subsets": 1,
+    "finalist_indices": [
+      [
+        7,
+        194
+      ]
+    ],
+    "position_scale": 4096,
+    "position_origin": [
+      14,
+      15
+    ],
+    "weight_scale": 1152921504606846976,
+    "score_cutoff": 542701
+  },
+  "exact_reduced_points": [
+    [
+      "23",
+      "661/2"
+    ],
+    [
+      "219",
+      "67/2"
+    ]
+  ],
+  "selected_ids": [
+    7,
+    194
+  ],
+  "reduced_energy": 7.897334649555775e-06,
+  "exact_reduced_energy": "1/126625",
+  "refinement": [
+    {
+      "stage": "selected reference cells",
+      "width": 16.0,
+      "cells": [
+        [
+          1,
+          20
+        ],
+        [
+          13,
+          2
+        ]
+      ],
+      "pool_sizes": [
+        166,
+        235
+      ],
+      "sweeps": [
+        {
+          "moves": 0,
+          "energy": 7.897334649555775e-06,
+          "exact": "1/126625"
+        }
+      ],
+      "exact_points": [
+        [
+          "23",
+          "661/2"
+        ],
+        [
+          "219",
+          "67/2"
+        ]
+      ]
+    }
+  ],
+  "refined_points_exact": [
+    [
+      "23",
+      "661/2"
+    ],
+    [
+      "219",
+      "67/2"
+    ]
+  ],
+  "refined_energy": 7.897334649555775e-06,
+  "exact_refined_energy": "1/126625",
+  "continuous_lower_exact": "1/126625",
+  "continuous_lower": 7.897334649555775e-06,
+  "ratio_exact": "1",
+  "ratio": 1.0,
+  "continuous_proofs": {
+    "relative_distance_loss_upper": "63588013/500000000",
+    "snapping_lower_exact": "190455422397288169/31656250000000000000000",
+    "diameter_squared": "126625",
+    "diameter_endpoints": [
+      [
+        "23",
+        "661/2"
+      ],
+      [
+        "219",
+        "67/2"
+      ]
+    ],
+    "compact_EPAS_lower_exact": "1/253250",
+    "diameter_lower_exact": "1/126625"
+  },
+  "search_scope": "full_reference_grid"
+}

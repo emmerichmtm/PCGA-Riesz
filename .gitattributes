@@ -5,3 +5,11 @@
 /00README.json -text
 /anc/** -text
 *.pdf binary
+
+# Preserve the v5 manuscript and all checksummed numeral-study bytes.
+/main-socg-v5-anonymous.tex -text
+/socg-lipics-v2021.cls -text
+/lipics-v2021.cls -text
+/LICENSE-LIPIcs.md -text
+/numerals/** -text
+*.zip binary

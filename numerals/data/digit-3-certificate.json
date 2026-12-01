@@ -1,0 +1,194 @@
+{
+  "k": 3,
+  "s": 2,
+  "epsilon": 1.0,
+  "triangles": 120,
+  "coordinate_frame": "upright native crop pixels, x right and y down",
+  "continuous_cover_centers": [
+    [
+      "23/2",
+      "217"
+    ],
+    [
+      "143",
+      "63/2"
+    ],
+    [
+      "61402/335",
+      "66806/335"
+    ],
+    [
+      "92229/2116",
+      "212417/2116"
+    ],
+    [
+      "59692490089/588188444",
+      "109484540750/441141333"
+    ],
+    [
+      "47022731/354430",
+      "87028141/708860"
+    ]
+  ],
+  "separation_squared": "169582873044997/20099299984",
+  "covering_radius_squared": "1357140333516208023625/198131497474686736",
+  "farthest_covered_point": [
+    "27202014471/445119644",
+    "39/2"
+  ],
+  "initial_energy": 8.640898713227871e-05,
+  "dyadic_separation": 64.0,
+  "reference_grid_width": 4.0,
+  "reference_witnesses": 1654,
+  "reference_subsets": 752778404,
+  "reference_grid_solved_exactly": true,
+  "reference_seed_indices": [
+    10,
+    139,
+    1648
+  ],
+  "exact_solve_width": 4.0,
+  "exact_solve_search": {
+    "cells": 1654,
+    "possible_subsets": 752778404,
+    "visited": 3226,
+    "pruned_states": 1900,
+    "excluded_subsets": 752778403,
+    "surviving_subsets": 1,
+    "finalist_indices": [
+      [
+        10,
+        139,
+        1648
+      ]
+    ],
+    "position_scale": 4096,
+    "position_origin": [
+      11,
+      19
+    ],
+    "weight_scale": 1152921504606846976,
+    "score_cutoff": 5035864
+  },
+  "exact_reduced_points": [
+    [
+      "1235/84",
+      "51277/216"
+    ],
+    [
+      "133/3",
+      "1409/66"
+    ],
+    [
+      "375/2",
+      "176"
+    ]
+  ],
+  "selected_ids": [
+    10,
+    139,
+    1648
+  ],
+  "reduced_energy": 7.328146379151902e-05,
+  "exact_reduced_energy": "1433764234923273373099870602/19565169153856412952365429792525",
+  "refinement": [
+    {
+      "stage": "selected reference cells",
+      "width": 4.0,
+      "cells": [
+        [
+          3,
+          59
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          46,
+          44
+        ]
+      ],
+      "pool_sizes": [
+        116,
+        221,
+        212
+      ],
+      "sweeps": [
+        {
+          "moves": 2,
+          "energy": 7.249162981279054e-05,
+          "exact": "21257821681/293245188939720"
+        },
+        {
+          "moves": 0,
+          "energy": 7.249162981279054e-05,
+          "exact": "21257821681/293245188939720"
+        }
+      ],
+      "exact_points": [
+        [
+          "27/2",
+          "238"
+        ],
+        [
+          "45",
+          "41/2"
+        ],
+        [
+          "375/2",
+          "176"
+        ]
+      ]
+    }
+  ],
+  "refined_points_exact": [
+    [
+      "27/2",
+      "238"
+    ],
+    [
+      "45",
+      "41/2"
+    ],
+    [
+      "375/2",
+      "176"
+    ]
+  ],
+  "refined_energy": 7.249162981279054e-05,
+  "exact_refined_energy": "21257821681/293245188939720",
+  "continuous_lower_exact": "21257821681/293245188939720",
+  "continuous_lower": 7.249162981279054e-05,
+  "ratio_exact": "1",
+  "ratio": 1.0,
+  "continuous_proofs": {
+    "relative_distance_loss_upper": "24081799/250000000",
+    "snapping_lower_exact": "36588970439556111371157711276707903049931701/611411536058012904761419681016406250000000000000",
+    "diameter_squared": "59681",
+    "diameter_endpoints": [
+      [
+        "27",
+        "493/2"
+      ],
+      [
+        "143",
+        "63/2"
+      ]
+    ],
+    "compact_EPAS_lower_exact": "716882117461636686549935301/19565169153856412952365429792525",
+    "boundary_segment_proof": {
+      "method": "boundary edge triples with exact concave tangent bounds",
+      "boundary_edges": 90,
+      "edge_triples_with_repetition": 125580,
+      "integer_screened": 125539,
+      "integer_scale": 1152921504606846976,
+      "exact_separate_bounds": 0,
+      "exact_tangent_bounds": 41,
+      "remaining_below_incumbent": 0,
+      "lower_exact": "21257821681/293245188939720",
+      "matches_feasible_upper": true
+    }
+  },
+  "search_scope": "full_reference_grid"
+}

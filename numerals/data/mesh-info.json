@@ -1,0 +1,237 @@
+{
+  "1": {
+    "triangles": 96,
+    "vertices": 86,
+    "edges": 181,
+    "holes": 0,
+    "components": 1,
+    "boundary_vertices": [
+      74
+    ],
+    "area_native_px2": 21937.0,
+    "segmented_pixels": 21961,
+    "coverage": 0.9950821911570511,
+    "spill": 0.004192298929141035,
+    "original_crop": [
+      1341,
+      400,
+      1516,
+      673
+    ],
+    "upright_full_crop": [
+      20,
+      37,
+      195,
+      310
+    ],
+    "working_size": [
+      175,
+      273
+    ],
+    "working_scale": 1,
+    "frame": "upright native crop pixels, integer pixel centers"
+  },
+  "2": {
+    "triangles": 152,
+    "vertices": 136,
+    "edges": 287,
+    "holes": 0,
+    "components": 1,
+    "boundary_vertices": [
+      118
+    ],
+    "area_native_px2": 48247.5,
+    "segmented_pixels": 48053,
+    "coverage": 0.9973362745302062,
+    "spill": 0.00687983090536088,
+    "original_crop": [
+      1077,
+      330,
+      1349,
+      678
+    ],
+    "upright_full_crop": [
+      187,
+      32,
+      459,
+      380
+    ],
+    "working_size": [
+      272,
+      348
+    ],
+    "working_scale": 1,
+    "frame": "upright native crop pixels, integer pixel centers"
+  },
+  "3": {
+    "triangles": 120,
+    "vertices": 106,
+    "edges": 225,
+    "holes": 0,
+    "components": 1,
+    "boundary_vertices": [
+      90
+    ],
+    "area_native_px2": 24157.75,
+    "segmented_pixels": 24127,
+    "coverage": 0.9946947403324077,
+    "spill": 0.007074886222589988,
+    "original_crop": [
+      857,
+      375,
+      1064,
+      640
+    ],
+    "upright_full_crop": [
+      472,
+      70,
+      679,
+      335
+    ],
+    "working_size": [
+      207,
+      265
+    ],
+    "working_scale": 1,
+    "frame": "upright native crop pixels, integer pixel centers"
+  },
+  "4": {
+    "triangles": 101,
+    "vertices": 85,
+    "edges": 186,
+    "holes": 1,
+    "components": 1,
+    "boundary_vertices": [
+      56,
+      13
+    ],
+    "area_native_px2": 23024.5,
+    "segmented_pixels": 23050,
+    "coverage": 0.9946203904555314,
+    "spill": 0.0039968720132070555,
+    "original_crop": [
+      635,
+      454,
+      850,
+      700
+    ],
+    "upright_full_crop": [
+      686,
+      10,
+      901,
+      256
+    ],
+    "working_size": [
+      215,
+      246
+    ],
+    "working_scale": 1,
+    "frame": "upright native crop pixels, integer pixel centers"
+  },
+  "6": {
+    "triangles": 156,
+    "vertices": 140,
+    "edges": 296,
+    "holes": 1,
+    "components": 1,
+    "boundary_vertices": [
+      96,
+      28
+    ],
+    "area_native_px2": 40129.34375,
+    "segmented_pixels": 40199,
+    "coverage": 0.9942287121570188,
+    "spill": 0.004111432273497458,
+    "original_crop": [
+      1345,
+      69,
+      1594,
+      398
+    ],
+    "upright_full_crop": [
+      -58,
+      312,
+      191,
+      641
+    ],
+    "working_size": [
+      249,
+      329
+    ],
+    "working_scale": 1,
+    "frame": "upright native crop pixels, integer pixel centers",
+    "limitation": "Curve interiors in occluded and off-photograph regions are inferred. The rendered positions and certificate apply to this completed polygon.",
+    "reconstruction_file": "data/digit-6-reconstruction.json",
+    "visible_mask_pixels": 32503,
+    "completed_mask_pixels": 40199,
+    "visible_pixels_retained": 32481,
+    "new_model_pixels": 7718,
+    "modeled_pixels_beyond_photo": 4659,
+    "segmented_pixels_description": "rasterized full contour model, including inferred portions"
+  },
+  "7": {
+    "triangles": 135,
+    "vertices": 121,
+    "edges": 255,
+    "holes": 0,
+    "components": 1,
+    "boundary_vertices": [
+      105
+    ],
+    "area_native_px2": 30080.75,
+    "segmented_pixels": 30171,
+    "coverage": 0.9949620496503264,
+    "spill": 0.0025916204272851116,
+    "original_crop": [
+      1124,
+      25,
+      1332,
+      318
+    ],
+    "upright_full_crop": [
+      204,
+      392,
+      412,
+      685
+    ],
+    "working_size": [
+      208,
+      293
+    ],
+    "working_scale": 1,
+    "frame": "upright native crop pixels, integer pixel centers"
+  },
+  "9": {
+    "triangles": 154,
+    "vertices": 136,
+    "edges": 290,
+    "holes": 1,
+    "components": 1,
+    "boundary_vertices": [
+      98,
+      20
+    ],
+    "area_native_px2": 39244.5,
+    "segmented_pixels": 39151,
+    "coverage": 0.9961175959745601,
+    "spill": 0.006647987773815588,
+    "original_crop": [
+      630,
+      134,
+      870,
+      452
+    ],
+    "upright_full_crop": [
+      666,
+      258,
+      906,
+      576
+    ],
+    "working_size": [
+      240,
+      318
+    ],
+    "working_scale": 1,
+    "frame": "upright native crop pixels, integer pixel centers"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "points_file": "data/ten-riesz-10-points.json",
+  "k": 10,
+  "s": 2,
+  "epsilon": 1.0,
+  "domain_triangles": 117,
+  "dense_certificate_samples": 162549,
+  "r20": 51.54609587543949,
+  "incumbent_energy": 0.002483549521646518,
+  "exchange_bound": 0.021664973471696995,
+  "hybrid_bound": 0.002483549521646518,
+  "sigma": 20.066128446333266,
+  "dyadic_sigma": 16.0,
+  "cell_side": 1.0,
+  "representatives": 41475,
+  "paper_exact_enumeration_budget_limit_M": 27,
+  "exact_reduced_enumeration_feasible": false,
+  "starts": 10,
+  "reduced_sweeps": 5,
+  "reduced_energy": 0.0022057678403408156,
+  "refinement_sweeps": 3,
+  "refined_energy": 0.002200753069308146,
+  "relative_improvement_from_incumbent": 0.1138678531970187,
+  "points": [
+    [
+      322.812263,
+      129.0
+    ],
+    [
+      349.0,
+      41.607737
+    ],
+    [
+      350.539579,
+      217.0
+    ],
+    [
+      435.0,
+      30.816326
+    ],
+    [
+      442.0,
+      239.067212
+    ],
+    [
+      458.75,
+      137.625
+    ],
+    [
+      547.0,
+      30.804699
+    ],
+    [
+      561.0,
+      243.679706
+    ],
+    [
+      570.429843,
+      111.0
+    ],
+    [
+      626.5,
+      180.223
+    ]
+  ]
+}

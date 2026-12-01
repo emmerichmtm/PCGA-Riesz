@@ -1,0 +1,26 @@
+{
+  "triangles": 102,
+  "vertices": 86,
+  "edges": 189,
+  "rings": [
+    44,
+    14,
+    14
+  ],
+  "holes": 2,
+  "interior_vertices": 14,
+  "mask_pixels": 45151,
+  "coverage": 0.9935992558304356,
+  "spill": 0.018508794959306903,
+  "original_crop": [
+    872,
+    12,
+    1130,
+    342
+  ],
+  "working_scale": 3,
+  "working_size": [
+    774,
+    990
+  ]
+}

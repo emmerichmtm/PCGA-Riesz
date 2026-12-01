@@ -1,0 +1,426 @@
+{
+  "k": 4,
+  "s": 2,
+  "epsilon": 1.0,
+  "triangles": 101,
+  "coordinate_frame": "upright native crop pixels, x right and y down",
+  "continuous_cover_centers": [
+    [
+      "31/2",
+      "171"
+    ],
+    [
+      "335/2",
+      "25"
+    ],
+    [
+      "347/2",
+      "212"
+    ],
+    [
+      "612757/10054",
+      "332742/5027"
+    ],
+    [
+      "661554525706/4634337831",
+      "4057498416193/33985144094"
+    ],
+    [
+      "246403126024757136456363037/2645517201118529175054804",
+      "719/4"
+    ],
+    [
+      "3754543872509/36045796853",
+      "1410442199891/72091593706"
+    ],
+    [
+      "391/2",
+      "29512651413577350069997223/192533788280829681401562"
+    ]
+  ],
+  "separation_squared": "145733506480525017466706829909302009535229672118737/37069259629767348765017071909814817884696039844",
+  "covering_radius_squared": "111406529536645658703063686793240955421289641063861102522817998196502576133369009609877969808596752011229125/29247704620802138910898728352848177905650523755418441880878748591901197779018957032757307497531228625936",
+  "farthest_covered_point": [
+    "107568975084169251088271657776604891069414047174397461/1802704900383560926496087367064575062897247539300652",
+    "345836603223315196973911665055196719098270484593233023/2704057350575341389744131050596862594345871308950978"
+  ],
+  "initial_energy": 0.00027133681418003926,
+  "dyadic_separation": 32.0,
+  "preferred_reference_witnesses_exact": [
+    [
+      "19",
+      "353/2"
+    ],
+    [
+      "33515/512",
+      "28719/512"
+    ],
+    [
+      "335/2",
+      "25"
+    ],
+    [
+      "339/2",
+      "219"
+    ]
+  ],
+  "reference_grid_width": 2.0,
+  "reference_witnesses": 5979,
+  "reference_subsets": 53194541148126,
+  "reference_grid_solved_exactly": true,
+  "reference_seed_indices": [
+    31,
+    911,
+    5464,
+    5658
+  ],
+  "exact_solve_width": 2.0,
+  "exact_solve_search": {
+    "cells": 5979,
+    "possible_subsets": 53194541148126,
+    "visited": 14128,
+    "pruned_states": 7912,
+    "excluded_subsets": 53194541148125,
+    "surviving_subsets": 1,
+    "finalist_indices": [
+      [
+        31,
+        911,
+        5464,
+        5658
+      ]
+    ],
+    "position_scale": 4096,
+    "position_origin": [
+      15,
+      18
+    ],
+    "weight_scale": 1152921504606846976,
+    "score_cutoff": 18166505
+  },
+  "exact_reduced_points": [
+    [
+      "19",
+      "353/2"
+    ],
+    [
+      "33515/512",
+      "28719/512"
+    ],
+    [
+      "335/2",
+      "25"
+    ],
+    [
+      "339/2",
+      "219"
+    ]
+  ],
+  "selected_ids": [
+    31,
+    911,
+    5464,
+    5658
+  ],
+  "reduced_energy": 0.000264357426689365,
+  "exact_reduced_energy": "139718012478990039452990505011321774713/528519339247338938856251001658214816385480",
+  "refinement": [
+    {
+      "stage": "selected reference cells",
+      "width": 2.0,
+      "cells": [
+        [
+          9,
+          88
+        ],
+        [
+          32,
+          28
+        ],
+        [
+          83,
+          12
+        ],
+        [
+          84,
+          109
+        ]
+      ],
+      "pool_sizes": [
+        61,
+        112,
+        163,
+        170
+      ],
+      "sweeps": [
+        {
+          "moves": 0,
+          "energy": 0.000264357426689365,
+          "exact": "139718012478990039452990505011321774713/528519339247338938856251001658214816385480"
+        }
+      ],
+      "exact_points": [
+        [
+          "19",
+          "353/2"
+        ],
+        [
+          "33515/512",
+          "28719/512"
+        ],
+        [
+          "335/2",
+          "25"
+        ],
+        [
+          "339/2",
+          "219"
+        ]
+      ]
+    }
+  ],
+  "refined_points_exact": [
+    [
+      "19",
+      "353/2"
+    ],
+    [
+      "33515/512",
+      "28719/512"
+    ],
+    [
+      "335/2",
+      "25"
+    ],
+    [
+      "339/2",
+      "219"
+    ]
+  ],
+  "refined_energy": 0.000264357426689365,
+  "exact_refined_energy": "139718012478990039452990505011321774713/528519339247338938856251001658214816385480",
+  "continuous_lower_exact": "1194169852657927867204709846331767208472011/4517259309806315716720094031266793302440000000",
+  "continuous_lower": 0.0002643571623319383,
+  "ratio_exact": "1000000/999999",
+  "ratio": 1.000001000001,
+  "continuous_proofs": {
+    "relative_distance_loss_upper": "45987601/500000000",
+    "snapping_lower_exact": "23281884290849826853193117389325520759577563040724149/106814741157505848596655416664958532010000000000000000000",
+    "diameter_squared": "45845",
+    "diameter_endpoints": [
+      [
+        "92",
+        "41/2"
+      ],
+      [
+        "163",
+        "445/2"
+      ]
+    ],
+    "compact_EPAS_lower_exact": "139718012478990039452990505011321774713/1057038678494677877712502003316429632770960",
+    "triangle_product_proof": {
+      "method": "continuous four-triangle products with rational concave tangents",
+      "triangle_multisets": 4598126,
+      "initial_integer_exclusions": 4597112,
+      "initial_survivors": 1014,
+      "tree_states": 7560,
+      "bisections": 3273,
+      "max_depth": 54,
+      "precision_limited_states": 0,
+      "integer_screen_scale": 4503599627370496,
+      "coordinate_scale": 2097152,
+      "relative_bracket_target": "1/1000000",
+      "integer_vertex_seed": [
+        [
+          "19",
+          "353/2"
+        ],
+        [
+          "131/2",
+          "56"
+        ],
+        [
+          "335/2",
+          "25"
+        ],
+        [
+          "339/2",
+          "219"
+        ]
+      ],
+      "initial_vertex_energy_exact": "4968205949838093641933/18793505400156341019176040",
+      "incumbent_updates": 2,
+      "witness_sites": [
+        [
+          "19",
+          "353/2"
+        ],
+        [
+          "33515/512",
+          "28719/512"
+        ],
+        [
+          "335/2",
+          "25"
+        ],
+        [
+          "339/2",
+          "219"
+        ]
+      ],
+      "witness_energy_exact": "139718012478990039452990505011321774713/528519339247338938856251001658214816385480",
+      "lower_exact": "1194169852657927867204709846331767208472011/4517259309806315716720094031266793302440000000"
+    },
+    "continuous_bound": {
+      "method": "diameter and positive-definite radial-kernel minorant",
+      "diameter_squared": "45845",
+      "diameter_lower": "6/45845",
+      "kernel_lower": "517585005220609412569941/2292400000000000000000000000",
+      "lower_exact": "517585005220609412569941/2292400000000000000000000000",
+      "lower": 0.00022578302443753684,
+      "kernel_witness": [
+        {
+          "a": 4539,
+          "power": 1,
+          "weights": [
+            [
+              0,
+              111903
+            ],
+            [
+              25,
+              67857
+            ],
+            [
+              63,
+              3399
+            ],
+            [
+              65,
+              48239
+            ],
+            [
+              66,
+              88880
+            ],
+            [
+              68,
+              46942
+            ],
+            [
+              84,
+              32780
+            ]
+          ],
+          "coefficient": 154248
+        },
+        {
+          "a": 20427,
+          "power": 8,
+          "weights": [
+            [
+              0,
+              95001
+            ],
+            [
+              11,
+              14597
+            ],
+            [
+              25,
+              68767
+            ],
+            [
+              48,
+              23434
+            ],
+            [
+              65,
+              64482
+            ],
+            [
+              66,
+              76033
+            ],
+            [
+              82,
+              57685
+            ]
+          ],
+          "coefficient": 685614
+        }
+      ],
+      "weight_denominator": 100000,
+      "coefficient_denominator": 100000,
+      "atom_order": "lexicographically sorted distinct mesh vertices, zero based",
+      "verification": {
+        "pair_constant": "367676684101/1000000000000",
+        "check_scale": 10000000000000,
+        "normalization_squared": "45848",
+        "squared_distance_bins": [
+          945,
+          11462
+        ],
+        "weighted_potential_lower": "15597489801153/1250000000000",
+        "reference_correction_upper": "2088316368194170587430059/50000000000000000000000",
+        "rounds": [
+          {
+            "level": 0,
+            "triangles": 101,
+            "retained": 100,
+            "minimum_numerator": 99029034398004
+          },
+          {
+            "level": 1,
+            "triangles": 400,
+            "retained": 236,
+            "minimum_numerator": 114027111275166
+          },
+          {
+            "level": 2,
+            "triangles": 944,
+            "retained": 249,
+            "minimum_numerator": 121106286169950
+          },
+          {
+            "level": 3,
+            "triangles": 996,
+            "retained": 246,
+            "minimum_numerator": 123672010515210
+          },
+          {
+            "level": 4,
+            "triangles": 984,
+            "retained": 171,
+            "minimum_numerator": 124365279566292
+          },
+          {
+            "level": 5,
+            "triangles": 684,
+            "retained": 173,
+            "minimum_numerator": 124588857274920
+          },
+          {
+            "level": 6,
+            "triangles": 692,
+            "retained": 183,
+            "minimum_numerator": 124705734933654
+          },
+          {
+            "level": 7,
+            "triangles": 732,
+            "retained": 198,
+            "minimum_numerator": 124756707216636
+          },
+          {
+            "level": 8,
+            "triangles": 792,
+            "retained": 330,
+            "minimum_numerator": 124779918409224
+          }
+        ]
+      }
+    }
+  },
+  "search_scope": "full_reference_grid"
+}
