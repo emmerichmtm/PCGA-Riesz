@@ -3,11 +3,13 @@
 **Parameterized Complexity and Geometric Approximation of Riesz Energy Subset Selection**  
 Michael Emmerich and Soumen Atta · Faculty of Information Technology, University of Jyväskylä, Finland
 
-The current **SoCG v5** manuscript has **39 pages including appendices and 453 counted main-text lines**. It adds the continuous numeral-domain experiment as Figure 3, with algorithmic details and certificates in Appendix F.
+The **2 December 2026 arXiv revision** has **38 pages including appendices and seven figures**. It brings the named-author manuscript up to date with the latest checked paper, including the complete proofs, continuous numeral-domain experiment, individual certificates, and reproducibility instructions. Michael Emmerich and Soumen Atta are both affiliated with the Faculty of Information Technology, University of Jyväskylä, Finland.
 
-[Read v5](main-socg-v5-anonymous.pdf) · [LaTeX source](main-socg-v5-anonymous.tex) · [Single complete reproducibility ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/socg-v5.4/socg-reproducibility-v5.zip) · [Release notes](https://github.com/emmerichmtm/PCGA-Riesz/releases/tag/socg-v5.4)
+[Read the current PDF](main_arxiv_v2.pdf) · [LaTeX source](main_arxiv_v2.tex) · [Complete reproducibility ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-v2/riesz-reproducibility-v2.zip) · [arXiv source ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-v2/arxiv-source-v2.zip) · [Release notes](https://github.com/emmerichmtm/PCGA-Riesz/releases/tag/arxiv-v2) · [arXiv record](https://arxiv.org/abs/2611.13600)
 
-The self-contained [`numerals/`](numerals/) folder contains the frozen polygonal domains, all 55 sites, rational certificates, solver and verification code, and gallery assets. The other studies retain their existing replay in [`anc/`](anc/). [Checksums of the v5 paper and numeral files](socg-v5-SHA256SUMS.txt)
+The latest anonymous SoCG version remains available separately: [PDF](main-socg-v5-anonymous.pdf) · [LaTeX](main-socg-v5-anonymous.tex). It has 39 pages and 462 counted main-text lines (468 including the AI statement). The arXiv revision has the same mathematical content, in A4 12-point PRIMEarxiv format.
+
+The self-contained [`numerals/`](numerals/) folder contains the frozen polygonal domains, all 55 sites, rational certificates, solver and verification code, and gallery assets. The other studies retain their existing replay in [`anc/`](anc/). [Checksums of the current paper and reproducibility files](arxiv-v2-SHA256SUMS.txt)
 
 ![Computed inverse-square placements on the ten numeral domains](numerals/figures/gallery-preview.png)
 
@@ -41,13 +43,13 @@ The checker verifies file integrity, triangle meshes, all 55 feasible sites, exa
 
 The full reference grids were solved for k = 2 through 8. For 9 and 10 only 64 coarser-grid witnesses were searched; independent continuous bounds certify those runs. `verify_numerals.py` checks the resulting intervals without rerunning every discrete subset search. The [numeral README](numerals/README.md) provides the longer search commands and compiler requirements. Its directory can be copied and run independently of the rest of the repository. The author reports completion within roughly five minutes per complete numeral run on a Lenovo Legion 5 with a Ryzen 7 5800H and 16 GB RAM. These are informal CPU timings, without archived per-run timing logs; the Python drivers also use a native C++/OpenMP search.
 
-The [single v5 ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/socg-v5.4/socg-reproducibility-v5.zip) contains the paper PDF and source, the existing experiments in their manuscript directory layout, and this numeral study. No additional archive is required for replay; the large benchmark-array caches linked below remain optional.
+The [single complete ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-v2/riesz-reproducibility-v2.zip) contains the paper PDF and source, the existing experiments in their manuscript directory layout, and this numeral study. No additional archive is required for replay; the large benchmark-array caches linked below remain optional.
 
 ## Data by experiment
 
 | Experiment | Inputs | Recorded results |
 | --- | --- | --- |
-| Numeral domains, v5 Fig. 3 and Appendix F | [Frozen domains and certificates](numerals/data/) · [Inputs for 5, 8 and 10](numerals/reference/data/) | [Certificate verifier](numerals/verify_numerals.py) · [Gallery PDF](numerals/figures/gallery-1-to-10.pdf) · [Protocol](numerals/README.md) |
+| Numeral domains, Fig. 3 and Appendix F | [Frozen domains and certificates](numerals/data/) · [Inputs for 5, 8 and 10](numerals/reference/data/) | [Certificate verifier](numerals/verify_numerals.py) · [Gallery PDF](numerals/figures/gallery-1-to-10.pdf) · [Protocol](numerals/README.md) |
 | Swiss facilities, Fig. 1 | [5,403 sites in CSV](anc/swiss-candidate-sites.csv) · [1,801 seed sites](anc/swiss-baseline-1801.csv) · [map outline](anc/swiss-boundary-lv95.json) | [Exact energies, selected sites and refinement steps](anc/swiss-dense-results.json) · [data provenance](anc/swiss-guide.md) |
 | Scale and refinement | [141 point arrays, up to one million sites](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-v1/scale-points.npz) · [configurations](anc/scale-configs.json) | [156 run records](anc/scale.jsonl) · [full logs with all representative indices](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-v1/raw-scale.jsonl.gz) |
 | Paired certificate comparison, Fig. 2 | [99 point arrays](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-v1/paired-points.npz) · [configurations](anc/paired-configs.json) | [114 comparisons of five methods](anc/paired.jsonl) · [full logs with all representative indices](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-v1/raw-paired.jsonl.gz) |
@@ -68,11 +70,25 @@ The recorded input hashes use the integer numerators in row order as little-endi
 
 ## Build the paper or rerun a study
 
-For v5, run `pdflatex main-socg-v5-anonymous.tex` from the repository root until references settle, or use `latexmk -pdf main-socg-v5-anonymous.tex`. Keep `numerals-gallery-v5.pdf` alongside the source. The unmodified SoCG and LIPIcs classes, supporting assets and [class licence](LICENSE-LIPIcs.md) are included. The source remains anonymous, matching the submission version.
+For the current arXiv revision, run from the repository root:
 
-Run `pdflatex main_arxiv_v1.tex` from the root until references settle, or use `latexmk -pdf main_arxiv_v1.tex`. All figures and references are inline. The [PRIME style](PRIMEarxiv.sty) and its [attribution](anc/style-notices.txt) are included.
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error main_arxiv_v2.tex
+bibtex main_arxiv_v2
+pdflatex -interaction=nonstopmode -halt-on-error main_arxiv_v2.tex
+pdflatex -interaction=nonstopmode -halt-on-error main_arxiv_v2.tex
+```
 
-The `anc/` directory retains the existing discrete-study code and records. To work with the individual commands and paths printed in the arXiv manuscript’s Appendix G, export them to a new directory beside the checkout. This also checks the archived file hashes.
+Alternatively use `latexmk -pdf main_arxiv_v2.tex`. Keep `references.bib`,
+`plainurl.bst`, `PRIMEarxiv.sty`, and `numerals-gallery-v5.pdf` alongside the source.
+The compiled `.bbl` and arXiv `00README.json` are included. Figures other than the
+numeral gallery are inline; no shell escape is needed. [Style attribution](style-notices.txt)
+
+For the anonymous SoCG version, use the same four commands with the job name
+`main-socg-v5-anonymous`. Its unmodified SoCG and LIPIcs classes, supporting assets
+and [class licence](LICENSE-LIPIcs.md) are included.
+
+The `anc/` directory retains the existing discrete-study code and records. To work with the individual commands and paths printed in the arXiv manuscript’s Appendix H, export them to a new directory beside the checkout. This also checks the archived file hashes.
 
 ```sh
 python anc/reproduce.py --export ../riesz-paper
@@ -80,4 +96,4 @@ cd ../riesz-paper/anc/benchmarks
 python code/fixed_inputs.py --check
 ```
 
-The [submitted source ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-submission-8351874-r1/arxiv-source-v1.zip) contains the same 62 files as this export. The [benchmark guide](anc/benchmarks-guide.md) gives the commands for fresh timed runs. Wall-clock results can vary by machine. To recreate the downloadable coordinate arrays from the published generators, run `python anc/export_points.py ../riesz-points` in the checkout. [Experimental release checksums](anc/release-SHA256SUMS.txt)
+The [complete reproducibility ZIP](https://github.com/emmerichmtm/PCGA-Riesz/releases/download/arxiv-v2/riesz-reproducibility-v2.zip) supplies these studies in their manuscript directory layout, the separate `numerals/` folder, and the current paper in `paper/`. The smaller arXiv source ZIP contains the typesetting sources and a pointer to this release. The [benchmark guide](anc/benchmarks-guide.md) gives the commands for fresh timed runs. Wall-clock results can vary by machine. To recreate the downloadable coordinate arrays from the published generators, run `python anc/export_points.py ../riesz-points` in the checkout. [Experimental release checksums](anc/release-SHA256SUMS.txt)

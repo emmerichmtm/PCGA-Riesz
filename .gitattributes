@@ -13,3 +13,10 @@
 /LICENSE-LIPIcs.md -text
 /numerals/** -text
 *.zip binary
+
+# Preserve the exact published arXiv v2 typesetting payload.
+/main_arxiv_v2.tex -text
+/main_arxiv_v2.bbl -text
+/references.bib -text
+/plainurl.bst -text
+/style-notices.txt -text

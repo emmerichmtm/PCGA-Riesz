@@ -1,0 +1,166 @@
+\begin{thebibliography}{10}
+
+\bibitem{atta2026}
+Soumen Atta.
+\newblock {Riesz} energy minimization facility location problem in the plane:
+  Complexity and a polynomial-time approximation scheme.
+\newblock {\em Theoretical Computer Science}, 1070:115833, 2026.
+\newblock \href {https://doi.org/10.1016/j.tcs.2026.115833}
+  {\path{doi:10.1016/j.tcs.2026.115833}}.
+
+\bibitem{attaEmmerich2026}
+Soumen Atta and Michael Emmerich.
+\newblock {Riesz} {$s$}-energy regularized bi-objective maximal covering
+  location problem and its solution via a memetic algorithm.
+\newblock {\em Memetic Computing}, 18:47, 2026.
+\newblock \href {https://doi.org/10.1007/s12293-026-00531-4}
+  {\path{doi:10.1007/s12293-026-00531-4}}.
+
+\bibitem{borodachov2019}
+Sergiy~V. Borodachov, Douglas~P. Hardin, and Edward~B. Saff.
+\newblock {\em Discrete Energy on Rectifiable Sets}.
+\newblock Springer Monographs in Mathematics. Springer, New York, 2019.
+\newblock \href {https://doi.org/10.1007/978-0-387-84808-2}
+  {\path{doi:10.1007/978-0-387-84808-2}}.
+
+\bibitem{bougeret2014}
+Marin Bougeret, Nicolas Bousquet, Rodolphe Giroudeau, and R{\'e}mi Watrigant.
+\newblock Parameterized complexity of the sparsest {$k$}-subgraph problem in
+  chordal graphs.
+\newblock In {\em {SOFSEM} 2014: Theory and Practice of Computer Science},
+  volume 8327 of {\em Lecture Notes in Computer Science}, pages 150--161.
+  Springer, 2014.
+\newblock \href {https://doi.org/10.1007/978-3-319-04298-5_14}
+  {\path{doi:10.1007/978-3-319-04298-5_14}}.
+
+\bibitem{ceccarello2017}
+Matteo Ceccarello, Andrea Pietracaprina, Geppino Pucci, and Eli Upfal.
+\newblock {MapReduce} and streaming algorithms for diversity maximization in
+  metric spaces of bounded doubling dimension.
+\newblock {\em Proceedings of the VLDB Endowment}, 10(5):469--480, 2017.
+\newblock \href {https://doi.org/10.14778/3055540.3055541}
+  {\path{doi:10.14778/3055540.3055541}}.
+
+\bibitem{cevallos2018}
+Alfonso Cevallos, Friedrich Eisenbrand, and Sarah Morell.
+\newblock Diversity maximization in doubling metrics.
+\newblock In {\em 29th International Symposium on Algorithms and Computation
+  ({ISAAC} 2018)}, volume 123 of {\em Leibniz International Proceedings in
+  Informatics (LIPIcs)}, pages 33:1--33:12. Schloss Dagstuhl--Leibniz-Zentrum
+  f{\"u}r Informatik, 2018.
+\newblock \href {https://doi.org/10.4230/LIPIcs.ISAAC.2018.33}
+  {\path{doi:10.4230/LIPIcs.ISAAC.2018.33}}.
+
+\bibitem{chew1986}
+L.~Paul Chew and Robert L.~Scot Drysdale.
+\newblock Finding largest empty circles with location constraints.
+\newblock Computer Science Technical Report PCS-TR86-130, Dartmouth College,
+  1986.
+\newblock URL: \url{https://digitalcommons.dartmouth.edu/cs_tr/29/}.
+
+\bibitem{cygan2015}
+Marek Cygan, Fedor~V. Fomin, {\L}ukasz Kowalik, Daniel Lokshtanov, D{\'a}niel
+  Marx, Marcin Pilipczuk, Micha{\l} Pilipczuk, and Saket Saurabh.
+\newblock {\em Parameterized Algorithms}.
+\newblock Springer, 2015.
+\newblock \href {https://doi.org/10.1007/978-3-319-21275-3}
+  {\path{doi:10.1007/978-3-319-21275-3}}.
+
+\bibitem{plane2026}
+Michael Emmerich.
+\newblock {Riesz} energy subset selection in the {Euclidean} plane is
+  {NP}-hard: A reduction from the {Ising} model on planar cubic graphs, 2026.
+\newblock Preprint, arXiv:2608.23506v3.
+\newblock URL: \url{https://arxiv.org/abs/2608.23506v3}.
+
+\bibitem{line2026}
+Michael T.~M. Emmerich.
+\newblock Polynomial-time {Riesz}-energy subset selection for ordered point
+  sets on lines and {$\ell_1$}-staircases, 2026.
+\newblock Preprint, arXiv:2606.16946v5.
+\newblock URL: \url{https://arxiv.org/abs/2606.16946v5}.
+
+\bibitem{metric2026}
+Michael T.~M. Emmerich, Ksenia Pereverdieva, and Andr{\'e} Deutz.
+\newblock On the complexity of minimum {Riesz} {$s$}-energy subset selection in
+  {Euclidean} and ultrametric spaces, 2026.
+\newblock Preprint, arXiv:2605.04715v1.
+\newblock URL: \url{https://arxiv.org/abs/2605.04715v1}.
+
+\bibitem{falcon2026}
+Jes{\'u}s~Guillermo Falc{\'o}n-Cardona, Julio Ju{\'a}rez, Luis~A.
+  M{\'a}rquez-Vega, and Michael T.~M. Emmerich.
+\newblock Fast high-diversity subset selection for multiobjective optimization
+  by {Riesz} {$s$}-energy.
+\newblock {\em IEEE Transactions on Evolutionary Computation}, 30(2):747--761,
+  2026.
+\newblock Early access 2025.
+\newblock \href {https://doi.org/10.1109/TEVC.2025.3570938}
+  {\path{doi:10.1109/TEVC.2025.3570938}}.
+
+\bibitem{falconDiversity2025}
+Jes{\'u}s~Guillermo Falc{\'o}n-Cardona, Lourdes Uribe, and Pablo Rosas.
+\newblock {Riesz} {$s$}-energy as a diversity indicator in evolutionary
+  multiobjective optimization.
+\newblock {\em IEEE Transactions on Evolutionary Computation},
+  29(4):1168--1182, 2025.
+\newblock \href {https://doi.org/10.1109/TEVC.2024.3405197}
+  {\path{doi:10.1109/TEVC.2024.3405197}}.
+
+\bibitem{swissaddresses}
+{Federal Office of Topography swisstopo}.
+\newblock Official directory of building addresses, 2026.
+\newblock National LV95 CSV, edition of 5 November 2026.
+\newblock URL:
+  \url{https://www.swisstopo.admin.ch/en/official-directory-of-building-addresses}.
+
+\bibitem{swissboundary}
+{Federal Office of Topography swisstopo}.
+\newblock {swissBOUNDARIES3D}, 2026.
+\newblock January 2026, national territory in LV95.
+\newblock URL:
+  \url{https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissboundaries3d/items/swissboundaries3d_2026-01}.
+
+\bibitem{gonzalez1985}
+Teofilo~F. Gonzalez.
+\newblock Clustering to minimize the maximum intercluster distance.
+\newblock {\em Theoretical Computer Science}, 38:293--306, 1985.
+\newblock \href {https://doi.org/10.1016/0304-3975(85)90224-5}
+  {\path{doi:10.1016/0304-3975(85)90224-5}}.
+
+\bibitem{hardinEtAl2019}
+Douglas~P. Hardin, Alexander Reznikov, Edward~B. Saff, and Alexander Volberg.
+\newblock Local properties of {Riesz} minimal energy configurations and
+  equilibrium measures.
+\newblock {\em International Mathematics Research Notices},
+  2019(16):5066--5086, 2019.
+\newblock \href {https://doi.org/10.1093/imrn/rnx262}
+  {\path{doi:10.1093/imrn/rnx262}}.
+
+\bibitem{hardinSaff2005}
+Douglas~P. Hardin and Edward~B. Saff.
+\newblock Minimal {Riesz} energy point configurations for rectifiable
+  {$d$}-dimensional manifolds.
+\newblock {\em Advances in Mathematics}, 193(1):174--204, 2005.
+\newblock \href {https://doi.org/10.1016/j.aim.2004.05.006}
+  {\path{doi:10.1016/j.aim.2004.05.006}}.
+
+\bibitem{navarroEmmerich2026}
+Paco Navarro and Michael Emmerich.
+\newblock Computational complexity and energy landscapes of {Coulomb} crystals,
+  2026.
+\newblock Preprint, arXiv:2611.30657v1.
+\newblock URL: \url{https://arxiv.org/abs/2611.30657v1}.
+
+\bibitem{pereverdieva2025}
+Ksenia Pereverdieva, Andr{\'e} Deutz, Tessa Ezendam, Thomas B{\"a}ck, H{\`e}rm
+  Hofmeyer, and Michael Emmerich.
+\newblock Comparative analysis of indicators for multi-objective diversity
+  optimization.
+\newblock In {\em Evolutionary Multi-Criterion Optimization ({EMO} 2025), Part
+  II}, volume 15513 of {\em Lecture Notes in Computer Science}, pages 58--71.
+  Springer, 2025.
+\newblock \href {https://doi.org/10.1007/978-981-96-3538-2_5}
+  {\path{doi:10.1007/978-981-96-3538-2_5}}.
+
+\end{thebibliography}

@@ -27,13 +27,21 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Riesz-energy subset selection chooses $k$ of $n$ sites to minimize the sum of inverse $s$th powers of pairwise distances. Exact selection is polynomial on a line; on rational planar sites it is NP-complete at $s=2$ and NP-hard already at $s=1$. We develop geometric compression bounds for a deterministic efficient parameterized approximation scheme (EPAS), jointly in $k$ and $1/\varepsilon$, for fixed dimension $d$ and exponent $s>0$. Generic diversity proxies already imply an EPAS in this geometric setting. Our discrete exchange argument bounds the energy incident to one optimal site by averaging over feasible replacements among $2k$ separated centers. It yields $O_{d,s}(k(H_{2k}^{(s/d)})^{d/s}/\varepsilon^d)$ representatives, where $H_m^{(p)}=\sum_{j=1}^m j^{-p}$, independently of $n$ and input spacing. For planar inverse-square energy, this improves the representative bound from $O(k^2\log(2k)/\varepsilon^2)$ under a total-energy packing analysis to $O(k\log(2k)/\varepsilon^2)$. A rational lattice-and-pair construction proves that the underlying separation scale is sharp, even for one-swap local optima. For $s=2$ on rational planar inputs, a $(1+\varepsilon)$ approximation takes $O(nk+n\log n)+(C\log(2k)/\varepsilon^2)^k$ operations of polynomial bit cost. We extend these bounds to bounded-doubling metrics and compact feasible domains with effective geometric routines, including filled simple polygons. For metrics with distances $1,2$, we establish that exact decision at $s=2$ is W[1]-complete in $k$, and a shrinking gap excludes a deterministic EPAS unless $\mathrm{FPT}=\mathsf{W[1]}$. Experiments on synthetic benchmarks, a Swiss facility-dispersion example and continuous numeral domains illustrate how the observed representative count affects practical search cost; asymptotic compression alone need not make search feasible. For the refined solutions, instance-specific lower bounds often certify relative energy gaps far below $\varepsilon$.
+Given a finite set of $n$ sites or a compact domain such as a filled polygon, Riesz-energy subset selection seeks $k$ distinct points that minimize the sum of the inverse $s$th powers of their pairwise distances. For finite sets of sites, exact selection is polynomial on a line but NP-hard in the plane, already at $s=1$. For fixed dimension $d$ and exponent $s>0$, generic diversity proxies yield a deterministic efficient parameterized approximation scheme (EPAS) in $k$ and $1/\varepsilon$. We sharpen its geometric compression bound by averaging the cost of replacing one optimal site over feasible alternatives among $2k$ separated centers. For planar inverse-square energy, this improves the representative bound from $O(k^2\log(2k)/\varepsilon^2)$ under a total-energy packing analysis to $O(k\log(2k)/\varepsilon^2)$. In general, we retain $O_{d,s}(k(H_{2k}^{(s/d)})^{d/s}/\varepsilon^d)$ sites, where $H_m^{(p)}=\sum_{j=1}^m j^{-p}$, independently of $n$ and input spacing. A rational planar construction shows that the underlying separation bound is sharp even for one-swap local optima. For rational planar sites at $s=2$, a $(1+\varepsilon)$ approximation takes $O(nk+n\log n)+(C\log(2k)/\varepsilon^2)^k$ operations of polynomial bit cost. The scheme extends to metrics of bounded doubling dimension and to compact domains with effective geometric routines, including filled simple polygons. On metrics with distances $1$ and $2$, exact decision at $s=2$ is W[1]-complete in $k$, and a gap reduction excludes a deterministic EPAS unless $\mathrm{FPT}=\mathsf{W[1]}$. For rational planar sites at $s=2$, minimizing the energy after omitting interactions beyond distance $R$ gives a lower bound on the full optimum with additive error at most $\binom{k}{2}/R^2$. Synthetic benchmarks show how clustering and $\varepsilon$ affect the number of retained sites and the cost of search. We also evaluate refinement on a Swiss facility-dispersion instance and on triangulated domains shaped like numerals. On the numeral shaped domains with $2\le k\le10$ and $\varepsilon=1$, separate instance-specific bounds certify that each refined solution has energy at most $11.78\%$ above optimal.
 \end{abstract}
 \section{Introduction}\label{sec:introduction}
-When ten facilities are chosen from thousands of candidates, two nearby sites can contribute more to total interaction than many distant pairs. Riesz energy models this tradeoff in facility location~\cite{atta2026,attaEmmerich2026} and in the selection of diverse multiobjective solutions~\cite{falcon2026,pereverdieva2025}. For $n$ sites in a metric space $(P,d)$, exponent $s>0$ and cardinality $k$, we minimize $E_s(S)=\sum_{\{x,y\}\subseteq S}d(x,y)^{-s}$ over all $k$-subsets;
-write $\OPT_s(P,k)=\min_{S\subseteq P,\ |S|=k} E_s(S)$. We count unordered pairs. Even two selections tied for max--min $p$-dispersion can have different energies~\cite[Proposition 1]{metric2026}. Dropping distant pairs changes the objective, merging close sites risks a singularity, and the nonincreasing submodular function $-E_s$ lacks the usual monotone greedy guarantee~\cite{falconDiversity2025}.
+Riesz energy models configurations of mutually repelling particles or points. It has applications, often in two or three dimensions, in facility location~\cite{atta2026,attaEmmerich2026}, in the representation of continuous Pareto fronts in multiobjective optimization~\cite{falcon2026,pereverdieva2025}, and in physical models of interacting particles~\cite{hardinSaff2005,borodachov2019}, including the Coulomb crystals studied by Navarro and Emmerich~\cite{navarroEmmerich2026}.
 
-At $s=1$, Riesz energy describes Coulomb repulsion between identical charges, including the Thomson problem on a sphere and occupation of prescribed sites in pinned Coulomb crystals~\cite{navarroEmmerich2026}. In the continuous particle model, Hardin and Saff relate minimal Riesz energy to separation and spatial distribution~\cite{hardinSaff2005,borodachov2019}. Prescribing candidate sites changes which moves are feasible. Exact selection is polynomial on lines~\cite{line2026} and ultrametrics~\cite{metric2026}, but the Ising reduction establishes NP-completeness at $s=2$ on rational planar sites~\cite[Theorem 1.1]{plane2026}; Navarro and Emmerich prove planar NP-hardness already at $s=1$~\cite[Theorem 2]{navarroEmmerich2026}. Can planar approximation use an input-size exponent independent of $k$ and accuracy?
+For a compact metric space $(P,d)$, exponent $s>0$ and cardinality $k$, we minimize the Riesz energy over all $k$-point subsets $S\subseteq P$. The energy and its minimum are given by
+\begin{equation}\label{eq:problem}
+ E_s(S)=\sum_{\{x,y\}\subseteq S}d(x,y)^{-s},
+ \qquad
+ \OPT_s(P,k)=\min_{\substack{S\subseteq P\\ |S|=k}} E_s(S).
+\end{equation}
+
+Riesz energy differs from other measures of diversity and dispersion in several respects. For a finite selection $S$, it sums contributions over \textit{all} unordered pairs of distinct points. Consequently, two selections that tie under max--min $p$-dispersion can have different Riesz energies~\cite[Proposition 1]{metric2026}. Dropping distant pairs changes the objective, and merging close sites risks a singularity. Moreover, $-E_s$ is submodular and nonincreasing, so the standard greedy approximation guarantee for nondecreasing submodular maximization does not apply~\cite{falconDiversity2025}. For a broad class of compact $d$-dimensional manifolds and $s>d$, Hardin and Saff showed that Riesz energy minimizers become equidistributed with respect to normalized $d$-dimensional Hausdorff measure as the number of selected points grows~\cite{hardinSaff2005,borodachov2019}.
+
+Exact selection from a finite set is polynomial on lines~\cite{line2026} and ultrametrics~\cite{metric2026}. Two recent preprints establish hardness in the Euclidean plane. Emmerich~\cite[Theorem 1.1]{plane2026} proved that the decision problem on rational planar sites is NP-complete at $s=2$, and Navarro and Emmerich~\cite[Theorem 2]{navarroEmmerich2026} proved NP-hardness already at $s=1$. On continuous domains in $d \geq 2$, the selection problem poses a $k d$-dimensional non-convex optimization problem.
 
 Generic diversity proxies already imply an EPAS; the issue is how many sites must remain. Our contribution is a stronger bound on the separation of an \emph{optimal selection}. Choose $2k$ farthest-first centers and let $r$ be their last insertion distance. Each of an optimal site's $k-1$ companions excludes at most one center closer than $r/2$. Averaging the feasible replacement costs bounds that site's incident energy by a harmonic sum (Lemma~\ref{lem:exchange}). In the plane at $s=2$, every optimum is $\Omega(r/\sqrt{\log(2k)})$-separated. A rational lattice square with a remote close pair attains this order for every one-swap local optimum (Theorem~\ref{thm:sharp-planar}).
 
@@ -84,6 +92,7 @@ operations in the model of Section~\ref{sec:model}. The returned original candid
 \end{equation}
 No input separation, bounded aspect ratio, or partition is required. For rational coordinates and fixed positive even $s$, each operation has polynomial bit cost.
 \end{theorem}
+The proof is given in Section~\ref{sec:rounding-proof}, using the exchange and rounding lemmas below.
 
 \subsection{A finite set of feasible replacements}
 If $n\le2k$, retain $P$ and enumerate directly; this fits the theorem because $\binom nk\le4^k$. Hence suppose $n>2k$. Choose $2k$ centers $C\subset P$ by farthest-first traversal~\cite{gonzalez1985}, starting arbitrarily, and let $r>0$ be the last insertion distance. Insertion radii are nonincreasing, so $C$ is $r$-separated. Before the final insertion all candidates are within $r$ of the previous centers; thus the radius-$r$ balls around $C$ cover $P$. Maintaining nearest-center distances takes $O(nk)$ operations. Squared rational distances suffice for all comparisons.
@@ -148,7 +157,7 @@ full counting details.
 This proves sharpness of the separation lemma, not a lower bound on
 representative-set size or on the running time of other approximation schemes.
 
-\subsection{Injective rounding and exact search}
+\subsection{Injective rounding and exact search}\label{sec:rounding-proof}
 \begin{lemma}[Rounding an optimum]\label{lem:rounding}
 Suppose every pair of an optimum has distance at least a known $\sigma>0$. Let $q\ge\max\{1,s\}$ be a fixed integer, choose $\sigma/2<\widehat\sigma\le\sigma$, and grid $\R^d$ into half-open cubes of side $h=\varepsilon\widehat\sigma/(4qd)$. Retain one feasible point from each cell intersecting the feasible set. The resulting $Q$ contains a $(1+\varepsilon)$-approximate $k$-subset. A cover by $c$ sets of diameter at most $a$ gives $|Q|\le c(2+a/h)^d$.
 \end{lemma}
@@ -1215,7 +1224,7 @@ in Hasliberg Wasserwendi, 5.87~km from the national area centroid, without a
 central-coverage constraint. The EPAS guarantees a factor of two here; exact
 recovery is an observation proved by a separate full-input search. Appendix~\ref{sec:swiss-density} gives the construction, exact audit, and executable experiment.
 
-Could the small Swiss gap be certified without solving the full instance? One route is to compute a lower bound on the full optimum. A cutoff drops the cost of distant pairs; a stepwise lower envelope instead rounds distances up to bin endpoints. With a diameter upper bound $D$ as the last endpoint, every selection contributes the same baseline $\binom{k}{2}D^{-s}$; only pairs with a positive residual need edges. Given a width-$w$ decomposition of this graph, the dynamic program in Appendix~\ref{sec:structure-short} computes the proxy optimum $B$, including the baseline, in $2^{O(w)}n(k+1)^2$ operations after preprocessing. To see this, use a nice
+Could the small Swiss gap be certified without solving the full instance? One route is to compute a lower bound on the full optimum. For $s=2$, a cutoff at $R>0$ drops the cost of distant pairs. Its optimum is a lower bound with additive error at most $\binom{k}{2}/R^2$: at most $\binom{k}{2}$ omitted pairs each contribute at most $R^{-2}$. A stepwise lower envelope instead rounds distances up to bin endpoints. With a diameter upper bound $D$ as the last endpoint, every selection contributes the same baseline $\binom{k}{2}D^{-s}$; only pairs with a positive residual need edges. Given a width-$w$ decomposition of this graph, the dynamic program in Appendix~\ref{sec:structure-short} computes the proxy optimum $B$, including the baseline, in $2^{O(w)}n(k+1)^2$ operations after preprocessing. To see this, use a nice
 decomposition and store the selected bag vertices and number of selected forgotten
 vertices. Charge each residual edge once at its introduce-edge node; at joins,
 convolve the forgotten counts for the same bag selection. The empty-root state
@@ -1315,7 +1324,6 @@ seven of nine small audited cases. The 72 timeouts or budget exclusions yielded 
 Appendix~\ref{sec:sweeps} gives timings and a global coordinate baseline.
 
 
-\begingroup\interlinepenalty=10000
 We also applied the EPAS with refinement in a playful example on triangulated
 continuous domains (Figure~\ref{fig:numerals}), placing on each numeral as many
 points as it represents. With $s=2$ and $\varepsilon=1$, we solved the full
@@ -1327,13 +1335,12 @@ Certified relative energy excesses are:
 $1$~(exact), $2$~(exact), $3$~(exact), $4$~($\leq0.000101\%$),
 $5$~($\leq10.02\%$), $6$~($\leq5.97\%$), $7$~($\leq11.78\%$),
 $8$~($\leq10.24\%$), $9$~($\leq9.31\%$), and $10$~($\leq11.31\%$).
-These bounds concern energy on the stored polygons, not distance to an optimal
+The bounds concern energy on the polygons, not distance to an optimal
 placement or tracing accuracy (Appendix~\ref{app:numerals}).
-\par\endgroup
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{numerals-gallery-v5.pdf}
-\caption{Continuous inverse-square placements on the ten filled numeral domains.
+\caption{Continuous inverse-square placements on the ten filled numeral shaped domains.
 Each disk centre is a feasible site; triangles define the domain, including holes.
 The numeral $k$ contains $k$ sites, giving 55 sites in total. The six uses a
 completed outline. Display scales differ between panels.}
@@ -1347,157 +1354,8 @@ The two-distance barrier excludes a deterministic EPAS in unrestricted metrics u
 
 Practical use starts by measuring $M$ and comparing $\binom Mk$ with the search budget. A million clustered sites left 252 subsets, whereas uniform inputs left about $9.3\times10^{26}$. Exchange improves the worst-case bound but did not produce a newly completed solve in our experiments. The incumbent/hybrid Swiss search illustrates the potential of geometric pruning and refinement: eight within-cell moves recovered the independently verified full optimum despite a factor-two general certificate. Useful lower bounds on individual instances could certify this accuracy without a full-input solve.
 
-\begin{thebibliography}{99}
-
-\bibitem{atta2026}
-Soumen Atta.
-\newblock {Riesz} energy minimization facility location problem in the plane:
-  Complexity and a polynomial-time approximation scheme.
-\newblock {\em Theoretical Computer Science}, 1070:115833, 2026.
-\newblock \href {https://doi.org/10.1016/j.tcs.2026.115833}
-  {\path{doi:10.1016/j.tcs.2026.115833}}.
-
-\bibitem{attaEmmerich2026}
-Soumen Atta and Michael Emmerich.
-\newblock {Riesz} {$s$}-energy regularized bi-objective maximal covering
-  location problem and its solution via a memetic algorithm.
-\newblock {\em Memetic Computing}, 18:47, 2026.
-\newblock \href {https://doi.org/10.1007/s12293-026-00531-4}
-  {\path{doi:10.1007/s12293-026-00531-4}}.
-
-\bibitem{falcon2026}
-Jes{\'u}s~Guillermo Falc{\'o}n-Cardona, Julio Ju{\'a}rez, Luis~A.
-  M{\'a}rquez-Vega, and Michael T.~M. Emmerich.
-\newblock Fast high-diversity subset selection for multiobjective optimization
-  by {Riesz} {$s$}-energy.
-\newblock {\em IEEE Transactions on Evolutionary Computation}, 30(2):747--761,
-  2026.
-\newblock Early access 2025.
-\newblock \href {https://doi.org/10.1109/TEVC.2025.3570938}
-  {\path{doi:10.1109/TEVC.2025.3570938}}.
-
-\bibitem{pereverdieva2025}
-Ksenia Pereverdieva, Andr{\'e} Deutz, Tessa Ezendam, Thomas B{\"a}ck, H{\`e}rm
-  Hofmeyer, and Michael Emmerich.
-\newblock Comparative analysis of indicators for multi-objective diversity
-  optimization.
-\newblock In {\em Evolutionary Multi-Criterion Optimization ({EMO} 2025), Part
-  II}, volume 15513 of {\em LNCS}, pages 58--71. Springer, 2025.
-\newblock \href {https://doi.org/10.1007/978-981-96-3538-2_5}
-  {\path{doi:10.1007/978-981-96-3538-2_5}}.
-
-\bibitem{metric2026}
-Michael T.~M. Emmerich, Ksenia Pereverdieva, and Andr{\'e} Deutz.
-\newblock On the complexity of minimum {Riesz} {$s$}-energy subset selection in
-  {Euclidean} and ultrametric spaces, 2026.
-\newblock Preprint, arXiv:2605.04715v1.
-\newblock URL: \url{https://arxiv.org/abs/2605.04715v1}.
-
-\bibitem{falconDiversity2025}
-Jes{\'u}s~Guillermo Falc{\'o}n-Cardona, Lourdes Uribe, and Pablo Rosas.
-\newblock {Riesz} {$s$}-energy as a diversity indicator in evolutionary multiobjective optimization.
-\newblock {\em IEEE Transactions on Evolutionary Computation}, 29(4):1168--1182, 2025.
-\newblock \href{https://doi.org/10.1109/TEVC.2024.3405197}{\path{doi:10.1109/TEVC.2024.3405197}}.
-
-\bibitem{navarroEmmerich2026}
-Paco Navarro and Michael Emmerich.
-\newblock Computational complexity and energy landscapes of {Coulomb} crystals, 2026.
-\newblock Preprint, arXiv:2611.30657v1.
-\newblock URL: \url{https://arxiv.org/abs/2611.30657v1}.
-
-\bibitem{hardinSaff2005}
-Douglas~P. Hardin and Edward~B. Saff.
-\newblock Minimal {Riesz} energy point configurations for rectifiable {$d$}-dimensional manifolds.
-\newblock {\em Advances in Mathematics}, 193(1):174--204, 2005.
-\newblock \href{https://doi.org/10.1016/j.aim.2004.05.006}{\path{doi:10.1016/j.aim.2004.05.006}}.
-
-\bibitem{borodachov2019}
-Sergiy~V. Borodachov, Douglas~P. Hardin, and Edward~B. Saff.
-\newblock {\em Discrete Energy on Rectifiable Sets}.
-\newblock Springer Monographs in Mathematics. Springer, New York, 2019.
-\newblock \href{https://doi.org/10.1007/978-0-387-84808-2}{\path{doi:10.1007/978-0-387-84808-2}}.
-
-\bibitem{line2026}
-Michael T.~M. Emmerich.
-\newblock Polynomial-time {Riesz}-energy subset selection for ordered point
-  sets on lines and {$\ell_1$}-staircases, 2026.
-\newblock Preprint, arXiv:2606.16946v5.
-\newblock URL: \url{https://arxiv.org/abs/2606.16946v5}.
-
-\bibitem{plane2026}
-Michael Emmerich.
-\newblock {Riesz} energy subset selection in the {Euclidean} plane is
-  {NP}-hard: A reduction from the {Ising} model on planar cubic graphs, 2026.
-\newblock Preprint, arXiv:2608.23506v3.
-\newblock URL: \url{https://arxiv.org/abs/2608.23506v3}.
-
-\bibitem{ceccarello2017}
-Matteo Ceccarello, Andrea Pietracaprina, Geppino Pucci, and Eli Upfal.
-\newblock {MapReduce} and streaming algorithms for diversity maximization in metric spaces of bounded doubling dimension.
-\newblock {\em Proceedings of the VLDB Endowment}, 10(5):469--480, 2017.
-\newblock \href{https://doi.org/10.14778/3055540.3055541}{\path{doi:10.14778/3055540.3055541}}.
-
-\bibitem{gonzalez1985}
-Teofilo~F. Gonzalez.
-\newblock Clustering to minimize the maximum intercluster distance.
-\newblock {\em Theoretical Computer Science}, 38:293--306, 1985.
-\newblock \href{https://doi.org/10.1016/0304-3975(85)90224-5}{\path{doi:10.1016/0304-3975(85)90224-5}}.
-
-\bibitem{hardinEtAl2019}
-Douglas~P. Hardin, Alexander Reznikov, Edward~B. Saff, and Alexander Volberg.
-\newblock Local properties of {Riesz} minimal energy configurations and equilibrium measures.
-\newblock {\em International Mathematics Research Notices}, 2019(16):5066--5086, 2019.
-\newblock \href{https://doi.org/10.1093/imrn/rnx262}{\path{doi:10.1093/imrn/rnx262}}.
-
-\bibitem{cevallos2018}
-Alfonso Cevallos, Friedrich Eisenbrand, and Sarah Morell.
-\newblock Diversity maximization in doubling metrics.
-\newblock In {\em 29th International Symposium on Algorithms and Computation (ISAAC 2018)}, volume 123 of {\em LIPIcs}, pages 33:1--33:12. Schloss Dagstuhl--Leibniz-Zentrum f{\"u}r Informatik, 2018.
-\newblock \href{https://doi.org/10.4230/LIPIcs.ISAAC.2018.33}{\path{doi:10.4230/LIPIcs.ISAAC.2018.33}}.
-
-\bibitem{cygan2015}
-Marek Cygan, Fedor~V. Fomin, {\L}ukasz Kowalik, Daniel Lokshtanov, D{\'a}niel
-  Marx, Marcin Pilipczuk, Micha{\l} Pilipczuk, and Saket Saurabh.
-\newblock {\em Parameterized Algorithms}.
-\newblock Springer, 2015.
-\newblock \href {https://doi.org/10.1007/978-3-319-21275-3}
-  {\path{doi:10.1007/978-3-319-21275-3}}.
-
-\bibitem{chew1986}
-L. Paul Chew and Robert L. Scot Drysdale.
-\newblock Finding largest empty circles with location constraints.
-\newblock Dartmouth College, Computer Science Technical Report PCS-TR86-130, 1986.
-\newblock \url{https://digitalcommons.dartmouth.edu/cs_tr/29/}.
-
-\bibitem{morris1995}
-Max D. Morris and Toby J. Mitchell.
-\newblock Exploratory designs for computational experiments.
-\newblock \emph{Journal of Statistical Planning and Inference}, 43:381--402, 1995.
-\newblock \href{https://doi.org/10.1016/0378-3758(94)00035-T}{doi:10.1016/0378-3758(94)00035-T}.
-
-\bibitem{bondarenko}
-A. V. Bondarenko, D. P. Hardin, and E. B. Saff.
-\newblock Mesh ratios for best-packing and limits of minimal energy configurations.
-\newblock \emph{Acta Mathematica Hungarica}, 142(1):118--131, 2014.
-\newblock \href{https://doi.org/10.1007/s10474-013-0339-3}{\path{doi:10.1007/s10474-013-0339-3}}.
-
-\bibitem{bougeret2014}
-Marin Bougeret, Nicolas Bousquet, Rodolphe Giroudeau, and R\'emi Watrigant.
-\newblock Parameterized complexity of the sparsest $k$-subgraph problem in chordal graphs.
-\newblock In \emph{SOFSEM 2014}, LNCS 8327, pages 150--161, 2014.
-\newblock \href{https://doi.org/10.1007/978-3-319-04298-5_14}{doi:10.1007/978-3-319-04298-5\_14}.
-
-\bibitem{swissaddresses}
-Federal Office of Topography swisstopo.
-\newblock \emph{Official directory of building addresses}, national LV95 CSV,
-edition of 5 November 2026.
-\newblock \url{https://www.swisstopo.admin.ch/en/official-directory-of-building-addresses}.
-
-\bibitem{swissboundary}
-Federal Office of Topography swisstopo.
-\newblock \emph{swissBOUNDARIES3D}, January 2026, national territory in LV95.
-\newblock \url{https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissboundaries3d/items/swissboundaries3d_2026-01}.
-\end{thebibliography}
+\bibliographystyle{plainurl}
+\bibliography{references}
 
 \section*{AI Statement}
 OpenAI ChatGPT/Codex Sol 5.6 and Lumo.ai (Proton) assisted with co-developing algorithmic ideas, developing and checking proof drafts, implementing and testing the algorithms, designing and running experiments, and preparing text and figures. The authors directed all experiments, proof development, and text preparation. They take responsibility for all statements, mathematical claims, references, software and experimental interpretation.
@@ -3605,7 +3463,7 @@ verify exact energies of the returned subsets. Use \verb|--summary| for the reco
 input and representative hashes, certificate values, grid widths, search sizes and statuses.
 
 
-\section{Continuous numeral domains: algorithms and certificates}\label{app:numerals}
+\section{Continuous numeral shaped domains: algorithms and certificates}\label{app:numerals}
 Figure~\ref{fig:numerals} uses ten frozen rational triangle unions traced from
 printed numerals. Each domain admits arbitrary feasible locations, rather than
 a supplied finite set of candidate sites. The six includes a completed outline;
@@ -3757,9 +3615,10 @@ Appendix paths refer to the archive root. Study READMEs give seeds, budgets and
 timing commands; run benchmarks sequentially. Exact scores and cell membership
 are deterministic, but timings and timeouts depend on the machine.
 
-From \path{paper/}, run pdf\LaTeX{} on \path{main-socg-v5-anonymous.tex} until
-references settle, keeping \path{numerals-gallery-v5.pdf} beside it. The supplied
-classes are unmodified; other figures and references are inline. Neither shell
-escape nor network access is needed.
+In \path{paper/}, run pdf\LaTeX{}, Bib\TeX{}, then pdf\LaTeX{} twice on the
+job \texttt{main}. Keep all supplied files together. The classes and
+\texttt{plainurl} style are unmodified; the bibliography is in
+\path{references.bib}. Apart from the numeral gallery, figures are inline.
+The root README gives exact build commands.
 
 \end{document}
